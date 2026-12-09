@@ -1,0 +1,64 @@
+---
+import { SITE } from '../config';
+
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="container rodape-linha">
+    <p class="sdd">
+      Este blog é feito com SDD.
+      <a href={`${SITE.repositorio}/tree/main/specs`}>Veja as specs no GitHub</a>.
+    </p>
+    <ul class="redes" aria-label="Redes">
+      {
+        SITE.redes.map((r) => (
+          <li>
+            <a href={r.href} rel="me noopener">
+              {r.nome}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="assina">
+      <span class="mao">{SITE.marca}</span> · © {ano}
+      {SITE.autora}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    margin-top: 72px;
+    border-top: 1px solid var(--blush);
+    background: var(--off);
+    color: var(--ameixa-suave);
+    font-size: 0.92rem;
+  }
+
+  .rodape-linha {
+    display: grid;
+    gap: 12px;
+    padding-block: 32px;
+  }
+
+  .rodape p {
+    margin: 0;
+  }
+
+  .redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mao {
+    font-family: var(--mao);
+    font-size: 1.35rem;
+    color: var(--ameixa);
+  }
+</style>

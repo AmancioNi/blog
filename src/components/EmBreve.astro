@@ -1,0 +1,23 @@
+---
+interface Props {
+  /** Fase do roadmap em que a seção ganha conteúdo, por exemplo "Fase 2". */
+  fase: string;
+}
+
+const { fase } = Astro.props;
+---
+
+<p class="em-breve">
+  <span class="rotulo">Em construção · {fase}</span>
+</p>
+
+<style>
+  .em-breve {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 14px;
+    border: 1px dashed var(--rosa-linha);
+    border-radius: 999px;
+    background: var(--blush-2);
+  }
+</style>

@@ -1,0 +1,141 @@
+---
+import { MENU, SITE } from '../config';
+import { mesmaRota, url } from '../lib/url';
+
+const atual = Astro.url.pathname;
+---
+
+<header class="topo">
+  <div class="container topo-linha">
+    <a class="assinatura" href={url()} aria-label={`${SITE.marca}: início`}>{SITE.marca}</a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" hidden>
+      Menu
+    </button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <ul>
+        {
+          MENU.map((item) => {
+            const href = url(item.caminho);
+            return (
+              <li>
+                <a href={href} aria-current={mesmaRota(atual, href) ? 'page' : undefined}>
+                  {item.rotulo}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Sem JavaScript, o botão fica escondido e o menu aparece inteiro.
+  const botao = document.querySelector<HTMLButtonElement>('.menu-botao');
+  const menu = document.getElementById('menu');
+  if (botao && menu) {
+    botao.hidden = false;
+    menu.dataset.recolhivel = '';
+    botao.addEventListener('click', () => {
+      const aberto = botao.getAttribute('aria-expanded') === 'true';
+      botao.setAttribute('aria-expanded', String(!aberto));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && botao.getAttribute('aria-expanded') === 'true') {
+        botao.setAttribute('aria-expanded', 'false');
+        botao.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .topo {
+    border-bottom: 1px solid var(--blush);
+    background: var(--quase);
+  }
+
+  .topo-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-block: 18px;
+  }
+
+  .assinatura {
+    font-family: var(--mao);
+    font-weight: 500;
+    font-size: 2.3rem;
+    line-height: 1;
+    color: var(--ameixa);
+    text-decoration: none;
+    transform: rotate(-3deg);
+  }
+
+  .menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: var(--ameixa);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .menu a:hover {
+    background: var(--blush-2);
+  }
+
+  .menu a[aria-current='page'] {
+    background: var(--blush);
+    color: var(--ameixa);
+  }
+
+  .menu-botao {
+    font: 600 0.95rem/1 var(--sans);
+    color: var(--ameixa);
+    background: var(--branco);
+    border: 1.5px solid var(--blush);
+    border-radius: 999px;
+    padding: 10px 18px;
+    cursor: pointer;
+  }
+
+  @media (min-width: 760px) {
+    .menu-botao {
+      display: none;
+    }
+  }
+
+  @media (max-width: 759px) {
+    .menu[data-recolhivel] {
+      display: none;
+      width: 100%;
+    }
+
+    .menu-botao[aria-expanded='true'] + .menu[data-recolhivel] {
+      display: block;
+    }
+
+    .menu ul {
+      flex-direction: column;
+      padding-bottom: 8px;
+    }
+
+    .menu a {
+      padding: 12px 14px;
+    }
+  }
+</style>

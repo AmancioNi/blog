@@ -25,6 +25,14 @@ main {
   flex: 1;
 }
 
+main:focus {
+  outline: none;
+}
+
+.pagina {
+  padding-block: clamp(40px, 8vw, 88px) 0;
+}
+
 h1,
 h2,
 h3 {
