@@ -41,6 +41,8 @@ Decidido em 09/12/2026. A Nikolly comprou `namancio.com.br` e quer o portfólio 
 
 A documentação também recomenda verificar o domínio na conta do GitHub antes de configurá-lo no repositório (evita que outra pessoa o tome), ligar **Enforce HTTPS** quando a opção aparecer (até 24 horas) e esperar até 24 horas pela propagação do DNS.
 
+**Consequência para os outros repositórios (levantado em 09/12/2026).** Como o domínio vale para todos os sites de projeto da conta, todo repositório com GitHub Pages ligado passa a aparecer em `namancio.com.br/<repositório>/`. Hoje são seis, segundo a API pública do GitHub: `atlas-dados`, `pocs-oracle`, `pokedex.github.io`, `Curriculo-Online`, `amour-beauty-store` e `Lanpage-Instagram-`. A missão do Atlas diz que publicar na internet estava fora do escopo. Antes de ligar o domínio, a Nikolly decide, repositório por repositório, se o Pages continua ligado (Settings → Pages) ou se ele ganha outro domínio.
+
 ## Identidade visual
 
 É a marca pessoal **namancio**, a mesma do portfólio de Cloud Solution Engineer (`sites_ai/namancio`: `brief.json`, `site/estilo.css` e `namancio_conceitos_logo.html`). O blog usa os mesmos nomes de token do portfólio, para os dois sites conversarem.

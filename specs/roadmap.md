@@ -33,7 +33,9 @@ Spec: [`2026-12-09-posts/`](2026-12-09-posts/)
 
 **Pronto quando:** um post de exemplo aparece na lista e na própria página, e um rascunho não entra no build.
 
-### Fase 3 — Projetos, série e palestra
+### Fase 3 — Projetos, série e palestra · em especificação
+
+Spec: [`2026-12-09-projetos-serie-palestra/`](2026-12-09-projetos-serie-palestra/)
 
 - Página do projeto **Atlas de Dados**: missão, roadmap e uma fase completa (requisitos → plano → validação), com links para o GitHub
 - Página da série com o E1 e os demais como "em breve"
@@ -49,6 +51,7 @@ Spec: [`2026-12-09-posts/`](2026-12-09-posts/)
 
 - Blog em `namancio.com.br/blog/` e portfólio em `namancio.com.br` (ver [tech stack](tech-stack.md#endereço-e-domínio))
 - No blog: `SITE.repositorio` apontando para o repositório `blog`, endereço público `https://namancio.com.br` e link para o portfólio no rodapé
+- **Decidido pela Nikolly antes do domínio:** quais dos seis repositórios com Pages ligado continuam aparecendo em `namancio.com.br/<repositório>/` (ver tech stack)
 - **Feito pela Nikolly:** criar os repositórios `AmancioNi.github.io` (portfólio) e `blog`, verificar o domínio no GitHub, configurar o DNS no Registro.br, escolher o domínio no Pages do portfólio e ligar o HTTPS
 - Abrir os links dos trechos de spec no GitHub (pendente da Fase 2)
 - QR code para o último slide da palestra, apontando para `namancio.com.br/blog/`
