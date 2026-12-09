@@ -1,0 +1,69 @@
+---
+import MetaPost from './MetaPost.astro';
+import type { Post } from '../lib/colecao';
+import { url } from '../lib/url';
+
+interface Props {
+  post: Post;
+  /** Nível do título no cartão: h2 na lista, h3 dentro de uma seção do início. */
+  nivel?: 2 | 3;
+}
+
+const { post, nivel = 2 } = Astro.props;
+const Titulo = `h${nivel}` as 'h2' | 'h3';
+---
+
+<article class="cartao-post">
+  <Titulo class="titulo-cartao">
+    <a href={url(`posts/${post.id}/`)}>{post.data.titulo}</a>
+  </Titulo>
+  <MetaPost post={post} />
+  <p class="descricao">{post.data.descricao}</p>
+</article>
+
+<style>
+  .cartao-post {
+    position: relative;
+    padding: 24px 26px;
+    border: 1px solid var(--blush);
+    border-radius: var(--raio);
+    background: var(--branco);
+    transition: border-color 0.25s;
+  }
+
+  .cartao-post:hover {
+    border-color: var(--rosa-claro);
+  }
+
+  .titulo-cartao {
+    font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+    margin-bottom: 10px;
+  }
+
+  .titulo-cartao a {
+    color: var(--ameixa);
+    text-decoration: none;
+  }
+
+  /* O cartão inteiro é clicável, mas o link continua sendo só o título. */
+  .titulo-cartao a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--raio);
+  }
+
+  .titulo-cartao a:focus-visible {
+    outline: none;
+  }
+
+  .titulo-cartao a:focus-visible::after {
+    outline: 2.5px solid var(--rosa-texto);
+    outline-offset: 3px;
+  }
+
+  .descricao {
+    margin: 14px 0 0;
+    color: var(--ameixa);
+  }
+</style>

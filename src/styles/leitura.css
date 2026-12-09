@@ -1,0 +1,128 @@
+/* Tipografia de leitura: só dentro do conteúdo de um post. */
+.conteudo-post {
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.conteudo-post > * + * {
+  margin-top: 1.1em;
+}
+
+.conteudo-post p,
+.conteudo-post ul,
+.conteudo-post ol,
+.conteudo-post blockquote,
+.conteudo-post table,
+.conteudo-post figure,
+.conteudo-post pre {
+  margin-bottom: 0;
+}
+
+.conteudo-post h2 {
+  margin-top: 2em;
+  margin-bottom: 0.2em;
+}
+
+.conteudo-post h3 {
+  margin-top: 1.6em;
+  margin-bottom: 0.2em;
+  font-size: 1.55rem;
+}
+
+.conteudo-post ul,
+.conteudo-post ol {
+  padding-left: 1.3em;
+}
+
+.conteudo-post li + li {
+  margin-top: 0.35em;
+}
+
+.conteudo-post li::marker {
+  color: var(--rosa);
+}
+
+.conteudo-post blockquote {
+  margin-inline: 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--rosa-linha);
+  color: var(--ameixa-suave);
+  font-style: italic;
+}
+
+.conteudo-post hr {
+  border: 0;
+  border-top: 1px solid var(--blush);
+  margin-block: 2.4em;
+}
+
+.conteudo-post img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.conteudo-post :not(pre) > code {
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  background: var(--blush-2);
+  color: var(--ameixa);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+/* Tabela larga rola dentro do próprio bloco, sem empurrar a página. */
+.conteudo-post table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.conteudo-post th,
+.conteudo-post td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--blush);
+  text-align: left;
+  vertical-align: top;
+}
+
+.conteudo-post th {
+  font-weight: 600;
+  border-bottom-color: var(--rosa-linha);
+}
+
+/* Blocos de código (cores do tema em src/lib/tema-shiki.ts). */
+.conteudo-post pre {
+  padding: 18px 20px;
+  border: 1px solid var(--blush);
+  border-radius: 14px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.conteudo-post pre:focus-visible {
+  outline: 2.5px solid var(--rosa-texto);
+  outline-offset: 3px;
+}
+
+.trecho-spec {
+  margin-inline: 0;
+}
+
+/* Trecho em prosa (sem tabela): quebra a linha em vez de rolar de lado. */
+.trecho-spec.quebrar pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.trecho-spec figcaption {
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}

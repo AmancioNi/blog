@@ -35,6 +35,35 @@ npx playwright install chromium
 
 Para gerar o site num subcaminho (por exemplo, `amancioni.github.io/blog/`), defina `BASE`: `BASE=/blog/ npm run build`.
 
+## Escrever um post
+
+Crie `src/content/posts/<slug>.md`. O nome do arquivo vira o endereço (`/posts/<slug>/`).
+
+```md
+---
+titulo: Título do post
+descricao: Uma ou duas frases para a lista e para quem compartilha o link.
+data: 2026-12-09
+tags: [sdd, agentes]
+rascunho: true
+---
+```
+
+- `titulo`, `descricao` e `data` são obrigatórios; um campo faltando ou desconhecido quebra o build.
+- Com `rascunho: true`, o post aparece no `npm run dev` com o selo "Rascunho", mas não entra no build. Tire a linha (ou use `false`) para publicar.
+
+**Trecho de spec.** Um bloco de código com `arquivo` na linha de abertura vira uma figura com link para o arquivo no GitHub:
+
+````md
+```md arquivo="specs/roadmap.md" linhas="3"
+(as linhas copiadas do arquivo, sem mudar nada)
+```
+````
+
+- `linhas` é opcional (`"3"` ou `"7-15"`); `repo="AmancioNi/atlas-dados"` aponta para outro repositório.
+- Para arquivos deste repositório, o `npm test` confere que o texto do bloco é idêntico às linhas citadas.
+- Se mudar `astro.config.mjs` ou `src/lib/trecho-spec.ts`, apague `.astro/` e `node_modules/.astro/` antes do build: o Astro guarda os posts já renderizados e não percebe a mudança.
+
 ## Estrutura
 
 ```
