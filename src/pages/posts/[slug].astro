@@ -1,0 +1,69 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import MetaPost from '../../components/MetaPost.astro';
+import { SITE } from '../../config';
+import { postsDoSite, type Post } from '../../lib/colecao';
+import { url } from '../../lib/url';
+import '../../styles/leitura.css';
+
+export async function getStaticPaths() {
+  const posts = await postsDoSite();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fonte = `${SITE.repositorio}/blob/main/src/content/posts/${post.id}.md`;
+---
+
+<Base titulo={post.data.titulo} descricao={post.data.descricao}>
+  <article class="container pagina post">
+    <header class="cabecalho-post leitura">
+      <p class="voltar">
+        <a href={url('posts/')}>← Todos os posts</a>
+      </p>
+      <h1>{post.data.titulo}</h1>
+      <p class="descricao-post">{post.data.descricao}</p>
+      <MetaPost post={post} />
+    </header>
+    <div class="conteudo-post leitura">
+      <Content />
+    </div>
+    <footer class="fim-post leitura">
+      <a href={fonte}>Ver este post no GitHub</a>
+      <a href={url('posts/')}>Voltar para os posts</a>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .cabecalho-post {
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--blush);
+  }
+
+  .voltar {
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+  }
+
+  .descricao-post {
+    font-size: clamp(1.1rem, 2vw, 1.25rem);
+    color: var(--ameixa-suave);
+  }
+
+  .fim-post {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--blush);
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import { dataIso, formatarData } from '../lib/datas';
+import { minutosDeLeitura, type Post } from '../lib/colecao';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { data, tags, rascunho } = post.data;
+const minutos = minutosDeLeitura(post);
+---
+
+<p class="meta-post">
+  {rascunho && <span class="selo-rascunho">Rascunho</span>}
+  <time datetime={dataIso(data)}>{formatarData(data)}</time>
+  <span aria-hidden="true">·</span>
+  <span>{`${minutos} min de leitura`}</span>
+</p>
+{tags.length > 0 && (
+  <ul class="tags" aria-label="Tags">
+    {tags.map((tag) => (
+      <li>{tag}</li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .meta-post {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--ameixa-suave);
+  }
+
+  .selo-rascunho {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--ameixa);
+    color: var(--branco);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    padding: 2px 12px;
+    border: 1px solid var(--rosa-linha);
+    border-radius: 999px;
+    background: var(--branco);
+    font-size: 0.82rem;
+    color: var(--ameixa-suave);
+  }
+</style>
