@@ -4,7 +4,7 @@ As fases são pequenas de propósito. Cada uma ganha uma spec própria (`require
 
 **Meta:** as Fases 0 a 3 prontas até sexta, 11/12/2026, para o QR code da palestra no sábado. As Fases 4 e 5 podem vir depois.
 
-### Fase 0 — Fundação · implementada em 09/12/2026; faltam os commits e os itens manuais da validação
+### Fase 0 — Fundação · concluída em 09/12/2026
 
 Spec: [`2026-12-09-fundacao/`](2026-12-09-fundacao/)
 
@@ -16,9 +16,9 @@ Spec: [`2026-12-09-fundacao/`](2026-12-09-fundacao/)
 
 ### Fase 1 — Identidade e casca
 
-- Tokens do portfólio, decisão da fonte, cor de texto roxa com contraste conferido
-- Layout base: cabeçalho, menu (Início, Posts, Projetos, Série, Palestras, Sobre), rodapé
-- Home com a máquina de escrever, foco visível, HTML semântico, menu no celular
+- Tokens da identidade namancio, as quatro fontes pelo npm, contraste das cores de texto conferido por teste
+- Layout base: cabeçalho com a assinatura "namancio", menu (Início, Posts, Projetos, Série, Palestras, Sobre), rodapé
+- Home, foco visível, HTML semântico, menu no celular
 
 **Pronto quando:** todas as rotas existem com a identidade aplicada e os testes de contraste, teclado e celular passam.
 

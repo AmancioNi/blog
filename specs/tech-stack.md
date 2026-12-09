@@ -9,26 +9,44 @@ O blog é um site estático gerado com **Astro** a partir de arquivos Markdown e
 | Gerador    | Astro (usa Vite por baixo)            | Posts em Markdown com coleções tipadas: um post sem título, data ou descrição quebra o build. Gera HTML estático, sem JavaScript por padrão |
 | Linguagem  | TypeScript (`strict`)                 | Mesmo padrão do Atlas de Dados                                                                                                              |
 | CSS        | CSS puro com custom properties        | Os tokens ficam num só lugar (`src/styles/tokens.css`), como no Atlas                                                                       |
-| Fontes     | Pelo npm (`@fontsource`), licença OFL | Sem CDN em tempo de execução. Ver "Identidade visual" sobre a Circular Std                                                                  |
+| Fontes     | Pelo npm (`@fontsource`), licença OFL | Sem CDN em tempo de execução. As quatro fontes da identidade são livres                                                                     |
 | Publicação | GitHub Pages, por GitHub Actions      | Grátis. Mesmo fluxo do `pages.yml` do Atlas: testa, gera e publica a cada push em `main`                                                    |
 
 ## Identidade visual
 
-Vem do portfólio pessoal da Nikolly (repositório `Portfolio`, `assets/scss/_variaveis.scss`):
+É a marca pessoal **namancio**, a mesma do portfólio de Cloud Solution Engineer (`sites_ai/namancio`: `brief.json`, `site/estilo.css` e `namancio_conceitos_logo.html`). O blog usa os mesmos nomes de token do portfólio, para os dois sites conversarem.
 
-| Token           | Cor                 | Origem                | Uso                                                                                                               |
-| --------------- | ------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `--fundo`       | `#131219`           | `$corPrincipalDark`   | Fundo principal                                                                                                   |
-| `--fundo-2`     | `#17161d`           | `$corSegundariaDark`  | Seções alternadas, cartões                                                                                        |
-| `--roxo`        | `#6610f2`           | `$corPrincipal`       | Botões, bordas, destaques grandes. **Nunca texto pequeno**: sobre o fundo escuro o contraste fica abaixo de 4,5:1 |
-| `--roxo-hover`  | `#5429cf`           | `$hoverPrincipal`     | Hover de botões                                                                                                   |
-| `--texto`       | `#fefbfb`           | `$corBranca`          | Texto principal                                                                                                   |
-| `--texto-suave` | `#c9c9c9`           | `$corBrancaDark`      | Texto secundário                                                                                                  |
-| `--roxo-texto`  | a definir na Fase 1 | derivado de `#6610f2` | Links e destaques em texto, com contraste mínimo de 4,5:1, conferido por teste                                    |
+| Token            | Cor       | Uso no portfólio e no blog                                            |
+| ---------------- | --------- | --------------------------------------------------------------------- |
+| `--ameixa`       | `#482F3A` | Texto principal, logo                                                 |
+| `--ameixa-suave` | `#6B505D` | Texto secundário                                                      |
+| `--rosa`         | `#B36683` | Marca: decoração, ícones, títulos grandes. Não é cor de texto pequeno |
+| `--rosa-texto`   | `#97486A` | Links e destaques em texto pequeno (o portfólio o marca como AA)      |
+| `--rosa-botao`   | `#A3567A` | Fundo de botão com texto branco (o portfólio o marca como AA)         |
+| `--rosa-claro`   | `#D49AAF` | Detalhes sobre fundo escuro                                           |
+| `--rosa-linha`   | `#E3B9C8` | Linhas e bordas                                                       |
+| `--blush`        | `#F2DFE5` | Fundos de destaque, favicon                                           |
+| `--blush-2`      | `#F8EAEF` | Cartões                                                               |
+| `--quase`        | `#FCF7F8` | Fundo de leitura (rosa quase branco)                                  |
+| `--off`          | `#F7F4F1` | Fundo alternativo                                                     |
+| `--preto`        | `#000000` | Fundo das áreas escuras (no portfólio: abertura e palestras)          |
 
-Elementos do portfólio que voltam: o botão com gradiente roxo translúcido e `backdrop-filter`, o efeito de máquina de escrever com cursor piscando no título da home e a largura máxima de 1140 px.
+O contraste das cores de texto (`--ameixa`, `--ameixa-suave`, `--rosa-texto` e branco sobre `--rosa-botao`) é conferido por teste na Fase 1, em vez de confiar só na anotação do portfólio.
 
-**Fonte:** o portfólio usa a **Circular Std**, que, até onde sei, é uma fonte comercial (Lineto). Ela só entra se a Nikolly tiver licença para uso na web. Sem licença, o blog usa uma alternativa geométrica livre (proposta: **DM Sans** para texto e títulos, **JetBrains Mono** para código), decidida na Fase 1.
+**Tema:** misto, como no portfólio. A leitura de posts é em fundo claro (`--quase`), porque o blog é para ler. O preto fica para áreas de destaque, como a página da palestra.
+
+**Fontes** (todas livres, OFL):
+
+| Papel                        | Fonte            |
+| ---------------------------- | ---------------- |
+| Logo (assinatura "namancio") | Caveat           |
+| Títulos                      | Instrument Serif |
+| Texto                        | Manrope          |
+| Rótulos técnicos e código    | JetBrains Mono   |
+
+**Logo e favicon:** a assinatura "namancio" em Caveat (proposta 01) e o monograma "n." para o favicon, que é o mesmo arquivo do portfólio.
+
+**Clima:** sofisticado, artístico, tecnológico, humano, "fofo e nerd". Os efeitos pesados do portfólio (cena 3D, partículas, cursor com rastro) não entram no blog: aqui a leitura vem primeiro.
 
 ## Conteúdo
 
@@ -67,5 +85,5 @@ blog-nikolly/
 ## O que não vamos usar
 
 - React, Vue ou Svelte: o blog é conteúdo estático.
-- Tema pronto: a identidade é a do portfólio.
+- Tema pronto: a identidade é a namancio, a mesma do portfólio.
 - CDN em tempo de execução, analytics com cookies, backend.
