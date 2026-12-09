@@ -7,24 +7,24 @@ const atual = Astro.url.pathname;
 
 <header class="topo">
   <div class="container topo-linha">
-    <a class="assinatura" href={url()} aria-label={`${SITE.marca}: início`}>{SITE.marca}</a>
+    <a class="assinatura" href={url()} aria-label={`${SITE.marca}: início`}>
+      {SITE.marca}
+    </a>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" hidden>
       Menu
     </button>
     <nav id="menu" class="menu" aria-label="Principal">
       <ul>
-        {
-          MENU.map((item) => {
-            const href = url(item.caminho);
-            return (
-              <li>
-                <a href={href} aria-current={mesmaRota(atual, href) ? 'page' : undefined}>
-                  {item.rotulo}
-                </a>
-              </li>
-            );
-          })
-        }
+        {MENU.map((item) => {
+          const href = url(item.caminho);
+          return (
+            <li>
+              <a href={href} aria-current={mesmaRota(atual, href) ? 'page' : undefined}>
+                {item.rotulo}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   </div>

@@ -7,23 +7,20 @@ const ano = new Date().getFullYear();
 <footer class="rodape">
   <div class="container rodape-linha">
     <p class="sdd">
-      Este blog é feito com SDD.
+      Este blog é feito com SDD.{' '}
       <a href={`${SITE.repositorio}/tree/main/specs`}>Veja as specs no GitHub</a>.
     </p>
     <ul class="redes" aria-label="Redes">
-      {
-        SITE.redes.map((r) => (
-          <li>
-            <a href={r.href} rel="me noopener">
-              {r.nome}
-            </a>
-          </li>
-        ))
-      }
+      {SITE.redes.map((r) => (
+        <li>
+          <a href={r.href} rel="me noopener">
+            {r.nome}
+          </a>
+        </li>
+      ))}
     </ul>
     <p class="assina">
-      <span class="mao">{SITE.marca}</span> · © {ano}
-      {SITE.autora}
+      <span class="mao">{SITE.marca}</span> · {`© ${ano} ${SITE.autora}`}
     </p>
   </div>
 </footer>

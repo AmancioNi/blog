@@ -12,15 +12,13 @@ import { SITE } from '../../config';
       trajetória completa chega numa próxima fase. Enquanto isso, você me encontra aqui:
     </p>
     <ul class="leitura">
-      {
-        SITE.redes.map((r) => (
-          <li>
-            <a href={r.href} rel="me noopener">
-              {r.nome}
-            </a>
-          </li>
-        ))
-      }
+      {SITE.redes.map((r) => (
+        <li>
+          <a href={r.href} rel="me noopener">
+            {r.nome}
+          </a>
+        </li>
+      ))}
     </ul>
     <EmBreve fase="próxima fase" />
   </section>
