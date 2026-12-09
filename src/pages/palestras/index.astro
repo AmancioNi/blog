@@ -69,7 +69,12 @@ const continuar = [
               {f.url ? <a href={f.url}>{f.titulo}</a> : <cite>{f.titulo}</cite>}
               <span class="meta">
                 {f.autoria} · {f.onde} · {f.data}
-                {f.nota && <span class="nota">{f.nota}</span>}
+                {f.nota && (
+                  <>
+                    {' '}
+                    <span class="nota">{f.nota}</span>
+                  </>
+                )}
               </span>
             </li>
           ))}

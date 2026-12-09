@@ -17,6 +17,11 @@ export const ROTAS = [
     menu: 'Posts',
   },
   { caminho: '/projetos/', titulo: 'Projetos · Nikolly Amancio', menu: 'Projetos' },
+  {
+    caminho: '/projetos/atlas-de-dados/',
+    titulo: 'Atlas de Dados · Nikolly Amancio',
+    menu: 'Projetos',
+  },
   { caminho: '/serie/', titulo: 'Série · Nikolly Amancio', menu: 'Série' },
   { caminho: '/palestras/', titulo: 'Palestras · Nikolly Amancio', menu: 'Palestras' },
   { caminho: '/sobre/', titulo: 'Sobre · Nikolly Amancio', menu: 'Sobre' },
