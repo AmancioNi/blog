@@ -16,6 +16,13 @@ const textoNormal: [string, string][] = [
 ];
 const textoGrande: [string, string][] = [['rosa', 'quase']];
 
+// Abertura escura da página da palestra (specs/2026-12-09-projetos-serie-palestra/requirements.md)
+const fundoEscuro: [string, string][] = [
+  ['branco', 'preto'],
+  ['blush', 'preto'],
+  ['rosa-claro', 'preto'],
+];
+
 describe('contraste', () => {
   it('calcula os extremos', () => {
     expect(contraste('#000', '#fff')).toBeCloseTo(21, 5);
@@ -25,6 +32,10 @@ describe('contraste', () => {
   it.each(textoNormal)('%s sobre %s tem pelo menos 4,5:1', (texto, fundo) => {
     expect(tokens[texto], `token --${texto}`).toBeDefined();
     expect(tokens[fundo], `token --${fundo}`).toBeDefined();
+    expect(contraste(tokens[texto], tokens[fundo])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(fundoEscuro)('%s sobre %s (fundo escuro) tem pelo menos 4,5:1', (texto, fundo) => {
     expect(contraste(tokens[texto], tokens[fundo])).toBeGreaterThanOrEqual(4.5);
   });
 
