@@ -16,16 +16,16 @@ A fase pode ser mesclada em `main` quando todos os itens abaixo passarem.
 ## Manual
 
 - [x] Capturas de tela do início e de uma página interna, em 1440 px e em 390 px, mostradas à Nikolly.
-- [ ] A Nikolly reconhece a identidade do portfólio namancio nas capturas.
+- [x] A Nikolly reconhece a identidade do portfólio namancio nas capturas. (Aprovada em 09/12/2026.)
 - [x] A assinatura "namancio" aparece em Caveat, não na fonte de reserva. (Nas capturas e no `fontes.spec.ts`.)
 - [x] Navegar só com o teclado por todas as rotas: dá para chegar a todos os links e ver onde está o foco. (Coberto pelo `navegacao.spec.ts`; não foi feito à mão.)
-- [ ] Com "reduzir movimento" ligado no sistema, nada se move ao passar o mouse. (A regra está no `base.css`; falta conferir com a opção ligada.)
+- [x] Com "reduzir movimento" ligado no sistema, nada se move ao passar o mouse. (Conferido no `movimento.spec.ts`, que simula a preferência no navegador.)
 - [x] O `package.json` continua sem React, Vue, Svelte e bibliotecas de efeito.
 
 ## Texto
 
 - [x] Nenhuma página traz conteúdo inventado: as seções futuras dizem o que vem e quando.
-- [ ] A frase do início foi aprovada pela Nikolly.
+- [x] A frase do início foi aprovada pela Nikolly, junto com as capturas em que ela aparece. Pode ser trocada a qualquer momento em `src/pages/index.astro` e `src/pages/sobre/index.astro`.
 
 ## Registro
 

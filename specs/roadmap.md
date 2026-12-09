@@ -14,7 +14,7 @@ Spec: [`2026-12-09-fundacao/`](2026-12-09-fundacao/)
 
 **Pronto quando:** `npm run dev`, `npm test`, `npm run test:e2e` e `npm run build` funcionam.
 
-### Fase 1 — Identidade e casca · implementada em 09/12/2026; aguarda a revisão da Nikolly
+### Fase 1 — Identidade e casca · concluída em 09/12/2026
 
 Spec: [`2026-12-09-identidade-e-casca/`](2026-12-09-identidade-e-casca/)
 
