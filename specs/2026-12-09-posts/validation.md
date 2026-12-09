@@ -23,8 +23,8 @@ A fase pode ser mesclada em `main` quando todos os itens abaixo passarem.
 
 ## Texto
 
-- [ ] O post de exemplo só afirma o que está nas specs e no histórico do Git deste repositório. Exceção a confirmar pela Nikolly: duas frases de experiência pessoal ("eu tenho mais de um" portfólio e "só percebi quando vi o favicon").
-- [ ] A Nikolly revisou o texto do post de exemplo, que fala em primeira pessoa.
+- [x] O post de exemplo só afirma o que está nas specs e no histórico do Git deste repositório. As duas frases de experiência pessoal ("eu tenho mais de um" portfólio e "só percebi quando vi o favicon") foram confirmadas pela Nikolly.
+- [x] A Nikolly revisou o texto do post de exemplo, que fala em primeira pessoa. (Aprovado em 09/12/2026.)
 
 ## Registro
 

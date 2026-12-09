@@ -24,7 +24,7 @@ Spec: [`2026-12-09-identidade-e-casca/`](2026-12-09-identidade-e-casca/)
 
 **Pronto quando:** todas as rotas existem com a identidade aplicada e os testes de contraste, teclado e celular passam.
 
-### Fase 2 — Posts · implementada em 09/12/2026; aguarda a revisão do post pela Nikolly
+### Fase 2 — Posts · concluída em 09/12/2026 (falta abrir os links dos trechos no GitHub, na Fase 5)
 
 Spec: [`2026-12-09-posts/`](2026-12-09-posts/)
 
@@ -48,4 +48,5 @@ Spec: [`2026-12-09-posts/`](2026-12-09-posts/)
 ### Fase 5 — Publicação
 
 - Repositório no GitHub e GitHub Pages ativados **pela Nikolly**
+- Conferir o nome do repositório em `src/config.ts` e abrir os links dos trechos de spec no GitHub (pendente da Fase 2)
 - QR code para o último slide da palestra
