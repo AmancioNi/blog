@@ -1,22 +1,42 @@
 ---
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 ---
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Blog da Nikolly Amancio: software com agentes de IA, feito com Spec-Driven Development."
-    />
-    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <title>Nikolly Amancio</title>
-  </head>
-  <body>
-    <main>
-      <h1>Nikolly Amancio</h1>
-      <p>Blog em construção. Ele está sendo feito com SDD: a especificação veio antes do código.</p>
-    </main>
-  </body>
-</html>
+<Base>
+  <section class="container pagina inicio">
+    <p class="rotulo">AI · Cloud · Software Engineering</p>
+    <h1>Nikolly Amancio</h1>
+    <!-- Frase em aberto: aguarda aprovação da Nikolly (specs/2026-12-09-identidade-e-casca/requirements.md). -->
+    <p class="frase leitura">
+      Cloud Solution Engineer, com foco em IA generativa, RAG e agentes. Aqui eu mostro, com specs de
+      verdade, como construo software com agentes de IA.
+    </p>
+    <p class="leitura">
+      Este blog é feito com <strong>Spec-Driven Development</strong>: a especificação vem antes do
+      código, e a pasta <code>specs/</code> do repositório conta como ele foi construído.
+    </p>
+    <div class="acoes">
+      <a class="btn btn-rosa" href={url('posts/')}>Ler os posts</a>
+      <a class="btn btn-claro" href={url('projetos/')}>Ver os projetos</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .inicio h1 {
+    font-size: clamp(3rem, 8vw, 5.6rem);
+  }
+
+  .frase {
+    font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+    line-height: 1.55;
+  }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+</style>

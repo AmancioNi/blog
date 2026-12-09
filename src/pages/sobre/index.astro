@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import EmBreve from '../../components/EmBreve.astro';
+import { SITE } from '../../config';
+---
+
+<Base titulo="Sobre" descricao="Sobre a Nikolly Amancio.">
+  <section class="container pagina">
+    <h1>Sobre</h1>
+    <p class="leitura">
+      Sou a Nikolly Amancio, Cloud Solution Engineer, com foco em IA generativa, RAG e agentes. A
+      trajetória completa chega numa próxima fase. Enquanto isso, você me encontra aqui:
+    </p>
+    <ul class="leitura">
+      {
+        SITE.redes.map((r) => (
+          <li>
+            <a href={r.href} rel="me noopener">
+              {r.nome}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <EmBreve fase="próxima fase" />
+  </section>
+</Base>
