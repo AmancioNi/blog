@@ -6,3 +6,8 @@ export function tempoDeLeitura(texto: string): number {
   const palavras = texto.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(palavras / PALAVRAS_POR_MINUTO));
 }
+
+/** Remove os blocos de código cercados (``` ou ~~~, com 3 ou mais) de um Markdown. */
+export function textoSemCodigo(markdown: string): string {
+  return markdown.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$/gm, '');
+}
