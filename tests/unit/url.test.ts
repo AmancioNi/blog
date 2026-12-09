@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { juntarUrl, mesmaRota } from '../../src/lib/url';
+import { estadoNoMenu, juntarUrl, mesmaRota } from '../../src/lib/url';
 
 describe('juntarUrl', () => {
   it('com base na raiz', () => {
@@ -19,5 +19,19 @@ describe('mesmaRota', () => {
     expect(mesmaRota('/blog/posts', '/blog/posts/')).toBe(true);
     expect(mesmaRota('/', '/')).toBe(true);
     expect(mesmaRota('/blog/posts/', '/blog/')).toBe(false);
+  });
+});
+
+describe('estadoNoMenu', () => {
+  it.each([
+    ['/posts/', '/posts/', '/', 'page'],
+    ['/posts/um-post/', '/posts/', '/', 'true'],
+    ['/posts/um-post/', '/', '/', undefined],
+    ['/', '/', '/', 'page'],
+    ['/postscript/', '/posts/', '/', undefined],
+    ['/blog/posts/um-post/', '/blog/posts/', '/blog/', 'true'],
+    ['/blog/sobre/', '/blog/', '/blog/', undefined],
+  ])('em %s, o item %s fica %s', (atual, href, inicio, esperado) => {
+    expect(estadoNoMenu(atual, href, inicio)).toBe(esperado);
   });
 });

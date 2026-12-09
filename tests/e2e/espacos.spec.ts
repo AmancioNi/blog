@@ -25,7 +25,9 @@ for (const caminho of caminhos) {
         }
       }
       for (const p of document.body.querySelectorAll('p')) {
-        const m = (p.textContent ?? '').match(/\d{4}\p{Lu}/u);
+        // Texto entre aspas é citação (um post pode mostrar o defeito como exemplo).
+        const semCitacoes = (p.textContent ?? '').replace(/[“"][^”"]*[”"]/g, '');
+        const m = semCitacoes.match(/\d{4}\p{Lu}/u);
         if (m) achados.push(m[0]);
       }
       return achados;

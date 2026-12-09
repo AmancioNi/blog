@@ -1,0 +1,89 @@
+import { expect, test } from '@playwright/test';
+import { POST_EXEMPLO } from './rotas';
+
+const REPO = 'https://github.com/AmancioNi/blog-nikolly';
+const RASCUNHO = 'Como construí o Atlas de Dados com SDD';
+
+test('a lista mostra o post de exemplo e não mostra o rascunho', async ({ page }) => {
+  await page.goto('/posts/');
+  const lista = page.locator('.lista-posts');
+
+  const cartao = lista.getByRole('article').filter({ hasText: POST_EXEMPLO.titulo });
+  await expect(cartao).toHaveCount(1);
+  await expect(cartao.getByRole('link', { name: POST_EXEMPLO.titulo })).toHaveAttribute(
+    'href',
+    POST_EXEMPLO.caminho,
+  );
+  await expect(cartao.locator('time')).toHaveText('9 de dezembro de 2026');
+  await expect(cartao).toContainText(/\d+ min de leitura/);
+  await expect(page.getByText(RASCUNHO)).toHaveCount(0);
+});
+
+test('a página do post tem título, data, tempo de leitura e tags', async ({ page }) => {
+  await page.goto(POST_EXEMPLO.caminho);
+
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(POST_EXEMPLO.titulo);
+  const time = page.locator('.cabecalho-post time');
+  await expect(time).toHaveText('9 de dezembro de 2026');
+  await expect(time).toHaveAttribute('datetime', '2026-12-09');
+  await expect(page.locator('.cabecalho-post')).toContainText(/\d+ min de leitura/);
+  await expect(page.getByRole('list', { name: 'Tags' }).getByRole('listitem')).toHaveText([
+    'sdd',
+    'astro',
+    'este-blog',
+  ]);
+  await expect(page.getByRole('link', { name: 'Ver este post no GitHub' })).toHaveAttribute(
+    'href',
+    `${REPO}/blob/main/${POST_EXEMPLO.arquivo}`,
+  );
+});
+
+test('os trechos de spec têm legenda com link para o arquivo no GitHub', async ({ page }) => {
+  await page.goto(POST_EXEMPLO.caminho);
+  const trechos = page.locator('figure.trecho-spec');
+
+  await expect(trechos).toHaveCount(5);
+  const primeiro = trechos.first();
+  await expect(primeiro.locator('figcaption a')).toHaveText('specs/mission.md · linha 7');
+  await expect(primeiro.locator('figcaption a')).toHaveAttribute(
+    'href',
+    `${REPO}/blob/main/specs/mission.md#L7`,
+  );
+  await expect(primeiro.locator('pre')).toContainText('O próprio blog é a prova');
+
+  for (const link of await trechos.locator('figcaption a').all()) {
+    await expect(link).toHaveAttribute('href', new RegExp(`^${REPO}/blob/main/specs/.+#L\\d+`));
+  }
+});
+
+test('o início mostra o post mais recente', async ({ page }) => {
+  await page.goto('/');
+  const recente = page.getByRole('region', { name: 'Post mais recente' });
+
+  await expect(recente.getByRole('link', { name: POST_EXEMPLO.titulo })).toHaveAttribute(
+    'href',
+    POST_EXEMPLO.caminho,
+  );
+});
+
+test('o rascunho não tem página publicada', async ({ page }) => {
+  const resposta = await page.goto('/posts/como-construi-o-atlas-de-dados/');
+  expect(resposta?.status()).toBe(404);
+});
+
+test.describe('no celular', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('o bloco de código rola por dentro, sem empurrar a página', async ({ page }) => {
+    await page.goto(POST_EXEMPLO.caminho);
+    const larguras = await page.evaluate(() => ({
+      pagina: document.documentElement.scrollWidth,
+      tela: document.documentElement.clientWidth,
+      blocoRola: [...document.querySelectorAll('pre')].some(
+        (pre) => pre.scrollWidth > pre.clientWidth,
+      ),
+    }));
+    expect(larguras.pagina).toBeLessThanOrEqual(larguras.tela);
+    expect(larguras.blocoRola).toBe(true);
+  });
+});

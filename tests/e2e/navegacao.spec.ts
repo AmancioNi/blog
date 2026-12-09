@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ROTAS } from './rotas';
+import { MENU, ROTAS } from './rotas';
 
 test('o primeiro Tab foca "Pular para o conteúdo", que leva ao <main>', async ({ page }) => {
   await page.goto('/posts/');
@@ -36,8 +36,8 @@ for (const rota of ROTAS) {
     await page.goto(rota.caminho);
     const menu = page.getByRole('navigation', { name: 'Principal' });
 
-    await expect(menu.getByRole('link')).toHaveText(ROTAS.map((r) => r.menu));
-    await expect(menu.locator('[aria-current="page"]')).toHaveCount(1);
-    await expect(menu.locator('[aria-current="page"]')).toHaveText(rota.menu);
+    await expect(menu.getByRole('link')).toHaveText([...MENU]);
+    await expect(menu.locator('[aria-current]')).toHaveCount(1);
+    await expect(menu.locator('[aria-current]')).toHaveText(rota.menu);
   });
 }
