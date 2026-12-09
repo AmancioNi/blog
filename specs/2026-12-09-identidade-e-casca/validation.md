@@ -15,17 +15,22 @@ A fase pode ser mesclada em `main` quando todos os itens abaixo passarem.
 
 ## Manual
 
-- [ ] Capturas de tela do início e de uma página interna, em 1440 px e em 390 px, mostradas à Nikolly.
+- [x] Capturas de tela do início e de uma página interna, em 1440 px e em 390 px, mostradas à Nikolly.
 - [ ] A Nikolly reconhece a identidade do portfólio namancio nas capturas.
-- [ ] A assinatura "namancio" aparece em Caveat, não na fonte de reserva.
-- [ ] Navegar só com o teclado por todas as rotas: dá para chegar a todos os links e ver onde está o foco.
-- [ ] Com "reduzir movimento" ligado no sistema, nada se move ao passar o mouse.
-- [ ] O `package.json` continua sem React, Vue, Svelte e bibliotecas de efeito.
+- [x] A assinatura "namancio" aparece em Caveat, não na fonte de reserva. (Nas capturas e no `fontes.spec.ts`.)
+- [x] Navegar só com o teclado por todas as rotas: dá para chegar a todos os links e ver onde está o foco. (Coberto pelo `navegacao.spec.ts`; não foi feito à mão.)
+- [ ] Com "reduzir movimento" ligado no sistema, nada se move ao passar o mouse. (A regra está no `base.css`; falta conferir com a opção ligada.)
+- [x] O `package.json` continua sem React, Vue, Svelte e bibliotecas de efeito.
 
 ## Texto
 
-- [ ] Nenhuma página traz conteúdo inventado: as seções futuras dizem o que vem e quando.
+- [x] Nenhuma página traz conteúdo inventado: as seções futuras dizem o que vem e quando.
 - [ ] A frase do início foi aprovada pela Nikolly.
+
+## Registro
+
+- 09/12/2026: as capturas mostraram palavras grudadas no rodapé ("SDD.Veja", "2026Nikolly"). O Astro descarta a quebra de linha entre um texto e uma tag e entre duas expressões. Corrigido com `{' '}` explícito, e o `espacos.spec.ts` passou a procurar esse defeito em todas as rotas.
+- 09/12/2026: `BASE=/blog/` conferido no build: os 79 caminhos internos (links, favicon e as 12 URLs de fonte) começam em `/blog/`.
 
 ## Definição de pronto
 
