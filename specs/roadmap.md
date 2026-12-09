@@ -14,7 +14,9 @@ Spec: [`2026-12-09-fundacao/`](2026-12-09-fundacao/)
 
 **Pronto quando:** `npm run dev`, `npm test`, `npm run test:e2e` e `npm run build` funcionam.
 
-### Fase 1 — Identidade e casca
+### Fase 1 — Identidade e casca · em especificação
+
+Spec: [`2026-12-09-identidade-e-casca/`](2026-12-09-identidade-e-casca/)
 
 - Tokens da identidade namancio, as quatro fontes pelo npm, contraste das cores de texto conferido por teste
 - Layout base: cabeçalho com a assinatura "namancio", menu (Início, Posts, Projetos, Série, Palestras, Sobre), rodapé
