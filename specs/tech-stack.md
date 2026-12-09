@@ -12,6 +12,35 @@ O blog é um site estático gerado com **Astro** a partir de arquivos Markdown e
 | Fontes     | Pelo npm (`@fontsource`), licença OFL | Sem CDN em tempo de execução. As quatro fontes da identidade são livres                                                                     |
 | Publicação | GitHub Pages, por GitHub Actions      | Grátis. Mesmo fluxo do `pages.yml` do Atlas: testa, gera e publica a cada push em `main`                                                    |
 
+## Endereço e domínio
+
+Decidido em 09/12/2026. A Nikolly comprou `namancio.com.br` e quer o portfólio e o blog no mesmo domínio.
+
+| Endereço                | O que fica lá                                             | Repositório no GitHub |
+| ----------------------- | --------------------------------------------------------- | --------------------- |
+| `namancio.com.br`       | Portfólio (a pasta `site/` do projeto namancio, estática) | `AmancioNi.github.io` |
+| `namancio.com.br/blog/` | Este blog                                                 | `blog`                |
+
+**Como funciona.** O domínio próprio é configurado só no site pessoal (`AmancioNi.github.io`). A documentação do GitHub Pages diz que, por padrão, o domínio de um site pessoal vale para todos os sites de projeto da mesma conta, no caminho `/<nome-do-repositório>/` ([About custom domains and GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages), lido em 09/12/2026). Por isso o repositório do blog se chama `blog`: o nome vira o caminho.
+
+**O que o blog já faz.** O `pages.yml` gera o build com `BASE=/<repositório>/` quando o repositório não termina em `.github.io`, e o build com `BASE=/blog/` é conferido desde a Fase 0.
+
+**O que muda no blog (Fase 5):**
+
+- `SITE.repositorio` em `src/config.ts` passa a ser `https://github.com/AmancioNi/blog`, e os testes que usam esse endereço acompanham.
+- O endereço público (`SITE` no build) passa a ser `https://namancio.com.br`, para os links canônicos e de compartilhamento.
+- O rodapé ganha um link para o portfólio, e o portfólio, um link para o blog.
+
+**DNS no Registro.br, feito pela Nikolly** (registros da documentação [Managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), lida em 09/12/2026; conferir de novo no dia, porque podem mudar):
+
+| Tipo    | Nome  | Valor                                                                                      |
+| ------- | ----- | ------------------------------------------------------------------------------------------ |
+| `A`     | `@`   | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`                 |
+| `AAAA`  | `@`   | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+| `CNAME` | `www` | `amancioni.github.io`                                                                      |
+
+A documentação também recomenda verificar o domínio na conta do GitHub antes de configurá-lo no repositório (evita que outra pessoa o tome), ligar **Enforce HTTPS** quando a opção aparecer (até 24 horas) e esperar até 24 horas pela propagação do DNS.
+
 ## Identidade visual
 
 É a marca pessoal **namancio**, a mesma do portfólio de Cloud Solution Engineer (`sites_ai/namancio`: `brief.json`, `site/estilo.css` e `namancio_conceitos_logo.html`). O blog usa os mesmos nomes de token do portfólio, para os dois sites conversarem.

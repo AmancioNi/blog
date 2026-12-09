@@ -46,4 +46,7 @@ O ponto de partida é a palestra _Do prompt à especificação_ (DevConverge LAT
 ## Em aberto
 
 - **Conteúdo do Atlas:** a missão do Atlas diz que ele foi feito para uma equipe e que publicar na internet estava fora do escopo. O repositório é público, mas cabe à Nikolly decidir o que contar no blog (por exemplo, nomes do time, dos encontros e das ferramentas internas).
-- **Domínio:** `amancioni.github.io` (grátis) ou um domínio próprio.
+
+## Decidido
+
+- **Domínio (09/12/2026):** a Nikolly comprou `namancio.com.br`. O portfólio fica na raiz (`namancio.com.br`) e o blog em `namancio.com.br/blog/`. Detalhes em [tech stack](tech-stack.md#endereço-e-domínio).
