@@ -1,0 +1,47 @@
+# Roadmap
+
+As fases são pequenas de propósito. Cada uma ganha uma spec própria (`requirements.md`, `plan.md`, `validation.md`) antes de ser desenvolvida e é entregue numa branch `phase-N-nome`.
+
+**Meta:** as Fases 0 a 3 prontas até sexta, 11/12/2026, para o QR code da palestra no sábado. As Fases 4 e 5 podem vir depois.
+
+### Fase 0 — Fundação · implementada em 09/12/2026; faltam os commits e os itens manuais da validação
+
+Spec: [`2026-12-09-fundacao/`](2026-12-09-fundacao/)
+
+- Projeto Astro + TypeScript, Vitest, Playwright e Prettier
+- Página inicial mínima com o nome "Nikolly Amancio"
+- Workflow do GitHub Pages pronto (a primeira publicação é feita pela Nikolly)
+
+**Pronto quando:** `npm run dev`, `npm test`, `npm run test:e2e` e `npm run build` funcionam.
+
+### Fase 1 — Identidade e casca
+
+- Tokens do portfólio, decisão da fonte, cor de texto roxa com contraste conferido
+- Layout base: cabeçalho, menu (Início, Posts, Projetos, Série, Palestras, Sobre), rodapé
+- Home com a máquina de escrever, foco visível, HTML semântico, menu no celular
+
+**Pronto quando:** todas as rotas existem com a identidade aplicada e os testes de contraste, teclado e celular passam.
+
+### Fase 2 — Posts
+
+- Coleção de posts com schema, lista por data, página do post com tempo de leitura e tags
+- Bloco de código com destaque e um componente "trecho de spec" que mostra o arquivo de origem com link
+
+**Pronto quando:** um post de exemplo aparece na lista e na própria página, e um rascunho não entra no build.
+
+### Fase 3 — Projetos, série e palestra
+
+- Página do projeto **Atlas de Dados**: missão, roadmap e uma fase completa (requisitos → plano → validação), com links para o GitHub
+- Página da série com o E1 e os demais como "em breve"
+- Página da palestra com o PDF dos slides e as fontes
+
+**Pronto quando:** as três páginas estão no ar localmente e os links externos foram conferidos.
+
+### Fase 4 — Primeiro post
+
+- "Como construí o Atlas de Dados com SDD", escrito pela Nikolly (a IA pode rascunhar a partir do repositório; ela revisa e decide o que publicar)
+
+### Fase 5 — Publicação
+
+- Repositório no GitHub e GitHub Pages ativados **pela Nikolly**
+- QR code para o último slide da palestra
