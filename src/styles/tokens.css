@@ -1,0 +1,27 @@
+/* Identidade namancio: mesmas cores e nomes do portfólio (sites_ai/namancio/site/estilo.css).
+   O contraste dos pares de texto é conferido em tests/unit/contraste.test.ts. */
+:root {
+  --ameixa: #482f3a;
+  --ameixa-suave: #6b505d;
+  --rosa: #b36683; /* marca: decoração e títulos grandes; nunca texto pequeno */
+  --rosa-texto: #97486a; /* rosa para texto pequeno e links */
+  --rosa-botao: #a3567a; /* fundo de botão com texto branco */
+  --rosa-claro: #d49aaf;
+  --rosa-linha: #e3b9c8;
+  --blush: #f2dfe5;
+  --blush-2: #f8eaef;
+  --quase: #fcf7f8;
+  --off: #f7f4f1;
+  --branco: #ffffff;
+  --preto: #000000;
+
+  --mao: 'Caveat', 'Segoe Print', cursive;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --largura: 1100px;
+  --leitura: 68ch;
+  --gutter: clamp(16px, 5vw, 56px);
+  --raio: 20px;
+}

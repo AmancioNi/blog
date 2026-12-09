@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base titulo="Página não encontrada">
+  <section class="container pagina">
+    <p class="rotulo">Erro 404</p>
+    <h1>Página não encontrada</h1>
+    <p class="leitura">
+      Este endereço não existe ou mudou de lugar. Volte para o <a href={url()}>início</a> ou veja os{' '}
+      <a href={url('posts/')}>posts</a>.
+    </p>
+  </section>
+</Base>
