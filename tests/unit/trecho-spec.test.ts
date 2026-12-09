@@ -10,8 +10,8 @@ import {
 
 const REPO = 'https://github.com/AmancioNi/blog-nikolly';
 
-const destacar = (meta?: string) =>
-  codeToHtml('### Fase 2 — Posts', {
+const destacar = (meta?: string, codigo = '### Fase 2 — Posts') =>
+  codeToHtml(codigo, {
     lang: 'md',
     theme: temaNamancio,
     meta: meta ? { __raw: meta } : undefined,
@@ -88,9 +88,14 @@ describe('trechoSpec no Shiki', () => {
 
   it('bloco com arquivo vira figura com legenda e link', async () => {
     const html = await destacar('arquivo="specs/roadmap.md" linhas="27-32"');
-    expect(html).toMatch(/^<figure class="trecho-spec"><figcaption><a href="[^"]+">/);
+    expect(html).toMatch(/^<figure class="trecho-spec quebrar"><figcaption><a href="[^"]+">/);
     expect(html).toContain(`href="${REPO}/blob/main/specs/roadmap.md#L27-L32"`);
     expect(html).toContain('specs/roadmap.md · linhas 27–32</a></figcaption><pre');
     expect(html.endsWith('</pre></figure>')).toBe(true);
+  });
+
+  it('trecho com tabela não quebra linha, para manter as colunas alinhadas', async () => {
+    const html = await destacar('arquivo="a.md"', '| Texto | Fundo |\n| --- | --- |');
+    expect(html).toMatch(/^<figure class="trecho-spec">/);
   });
 });

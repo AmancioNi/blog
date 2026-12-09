@@ -91,10 +91,12 @@ export function trechoSpec(repositorioPadrao: string): ShikiTransformer {
           },
         ],
       };
+      // Spec em prosa quebra a linha para caber na leitura; tabela mantém o alinhamento e rola.
+      const temTabela = /^\s*\|/m.test(this.source);
       const figura: Element = {
         type: 'element',
         tagName: 'figure',
-        properties: { className: ['trecho-spec'] },
+        properties: { className: temTabela ? ['trecho-spec'] : ['trecho-spec', 'quebrar'] },
         children: [legenda, ...(raiz.children as ElementContent[])],
       };
       raiz.children = [figura];

@@ -24,7 +24,7 @@ Spec: [`2026-12-09-identidade-e-casca/`](2026-12-09-identidade-e-casca/)
 
 **Pronto quando:** todas as rotas existem com a identidade aplicada e os testes de contraste, teclado e celular passam.
 
-### Fase 2 — Posts · em especificação
+### Fase 2 — Posts · implementada em 09/12/2026; aguarda a revisão do post pela Nikolly
 
 Spec: [`2026-12-09-posts/`](2026-12-09-posts/)
 

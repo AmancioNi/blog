@@ -74,16 +74,21 @@ test('o rascunho não tem página publicada', async ({ page }) => {
 test.describe('no celular', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('o bloco de código rola por dentro, sem empurrar a página', async ({ page }) => {
+  test('trecho em prosa quebra a linha; tabela rola por dentro, sem empurrar a página', async ({
+    page,
+  }) => {
     await page.goto(POST_EXEMPLO.caminho);
-    const larguras = await page.evaluate(() => ({
-      pagina: document.documentElement.scrollWidth,
-      tela: document.documentElement.clientWidth,
-      blocoRola: [...document.querySelectorAll('pre')].some(
-        (pre) => pre.scrollWidth > pre.clientWidth,
-      ),
-    }));
-    expect(larguras.pagina).toBeLessThanOrEqual(larguras.tela);
-    expect(larguras.blocoRola).toBe(true);
+    const medidas = await page.evaluate(() => {
+      const rola = (pre: Element) => pre.scrollWidth > pre.clientWidth;
+      return {
+        pagina: document.documentElement.scrollWidth,
+        tela: document.documentElement.clientWidth,
+        prosa: [...document.querySelectorAll('.trecho-spec.quebrar pre')].map(rola),
+        tabelas: [...document.querySelectorAll('.trecho-spec:not(.quebrar) pre')].map(rola),
+      };
+    });
+    expect(medidas.pagina).toBeLessThanOrEqual(medidas.tela);
+    expect(medidas.prosa).toEqual([false, false, false, false]);
+    expect(medidas.tabelas).toEqual([true]);
   });
 });

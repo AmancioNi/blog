@@ -113,6 +113,12 @@
   margin-inline: 0;
 }
 
+/* Trecho em prosa (sem tabela): quebra a linha em vez de rolar de lado. */
+.trecho-spec.quebrar pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .trecho-spec figcaption {
   margin-bottom: 8px;
   font-family: var(--mono);
