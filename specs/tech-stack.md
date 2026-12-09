@@ -16,10 +16,11 @@ O blog é um site estático gerado com **Astro** a partir de arquivos Markdown e
 
 Decidido em 09/12/2026. A Nikolly comprou `namancio.com.br` e quer o portfólio e o blog no mesmo domínio.
 
-| Endereço                | O que fica lá                                             | Repositório no GitHub |
-| ----------------------- | --------------------------------------------------------- | --------------------- |
-| `namancio.com.br`       | Portfólio (a pasta `site/` do projeto namancio, estática) | `AmancioNi.github.io` |
-| `namancio.com.br/blog/` | Este blog                                                 | `blog`                |
+| Endereço                       | O que fica lá                                             | Repositório no GitHub |
+| ------------------------------ | --------------------------------------------------------- | --------------------- |
+| `namancio.com.br`              | Portfólio (a pasta `site/` do projeto namancio, estática) | `AmancioNi.github.io` |
+| `namancio.com.br/blog/`        | Este blog                                                 | `blog`                |
+| `namancio.com.br/atlas-dados/` | Atlas de Dados                                            | `atlas-dados`         |
 
 **Como funciona.** O domínio próprio é configurado só no site pessoal (`AmancioNi.github.io`). A documentação do GitHub Pages diz que, por padrão, o domínio de um site pessoal vale para todos os sites de projeto da mesma conta, no caminho `/<nome-do-repositório>/` ([About custom domains and GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages), lido em 09/12/2026). Por isso o repositório do blog se chama `blog`: o nome vira o caminho.
 
@@ -41,7 +42,9 @@ Decidido em 09/12/2026. A Nikolly comprou `namancio.com.br` e quer o portfólio 
 
 A documentação também recomenda verificar o domínio na conta do GitHub antes de configurá-lo no repositório (evita que outra pessoa o tome), ligar **Enforce HTTPS** quando a opção aparecer (até 24 horas) e esperar até 24 horas pela propagação do DNS.
 
-**Consequência para os outros repositórios (levantado em 09/12/2026).** Como o domínio vale para todos os sites de projeto da conta, todo repositório com GitHub Pages ligado passa a aparecer em `namancio.com.br/<repositório>/`. Hoje são seis, segundo a API pública do GitHub: `atlas-dados`, `pocs-oracle`, `pokedex.github.io`, `Curriculo-Online`, `amour-beauty-store` e `Lanpage-Instagram-`. A missão do Atlas diz que publicar na internet estava fora do escopo. Antes de ligar o domínio, a Nikolly decide, repositório por repositório, se o Pages continua ligado (Settings → Pages) ou se ele ganha outro domínio.
+**Consequência para os outros repositórios (levantado em 09/12/2026).** Como o domínio vale para todos os sites de projeto da conta, todo repositório com GitHub Pages ligado passa a aparecer em `namancio.com.br/<repositório>/`. Hoje são seis, segundo a API pública do GitHub: `atlas-dados`, `pocs-oracle`, `pokedex.github.io`, `Curriculo-Online`, `amour-beauty-store` e `Lanpage-Instagram-`.
+
+**Decisão da Nikolly (09/12/2026): por enquanto, só três sites vão ao ar no domínio:** o portfólio, o blog e o Atlas de Dados. Antes de ligar o domínio, ela desliga o GitHub Pages (Settings → Pages) de `pocs-oracle`, `pokedex.github.io`, `Curriculo-Online`, `amour-beauty-store` e `Lanpage-Instagram-`. Os repositórios continuam existindo; só deixam de ter site. Publicar o Atlas muda o "Fora do escopo" da missão dele ("Publicação na internet"), que a Nikolly atualiza no repositório `atlas-dados`.
 
 ## Identidade visual
 

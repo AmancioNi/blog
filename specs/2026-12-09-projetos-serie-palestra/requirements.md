@@ -65,7 +65,7 @@ Episódios (do `SPEC.md` da série):
 
 ## Em aberto
 
-- **O que do Atlas pode ser público.** A missão do Atlas diz que ele foi feito para a equipe e que publicar na internet estava fora do escopo. O repositório é público, mas a página no blog só cita trechos que a Nikolly aprovar. Proposta: nada que nomeie pessoas, o time, os encontros internos ou ferramentas internas; a linha 5 da missão do Atlas (que cita os encontros e os estagiários) fica de fora.
+- **O que do Atlas pode ser citado.** Decidido em 09/12/2026: o próprio Atlas vai ao ar em `namancio.com.br/atlas-dados/` (ver [tech stack](../tech-stack.md#endereço-e-domínio)), e a página do projeto ganha um link "Abrir o Atlas". Nos trechos citados, segue a proposta até a Nikolly revisar o texto: nada que nomeie pessoas, o time, os encontros internos ou ferramentas internas; a linha 5 da missão do Atlas (que cita os encontros e os estagiários) fica de fora.
 - **Slides antes ou depois da palestra.** O PDF entra no repositório nesta fase; a Nikolly decide se ele vai ao ar antes do sábado ou só depois da apresentação.
 - **Destino do QR code.** O roadmap diz `namancio.com.br/blog/`. Alternativa: `namancio.com.br/blog/palestras/`, que já abre com os slides e as fontes.
 - **Fontes sem URL no inventário:** as três palestras da AI Native DevCon (Böckeler, Mukta, Lopopolo), o post de Den Delimarsky no GitHub Blog e o de Guy Podjarny na Tessl. Os endereços não são inventados: entram quando a Nikolly confirmar.

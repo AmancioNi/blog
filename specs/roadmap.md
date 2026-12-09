@@ -51,7 +51,7 @@ Spec: [`2026-12-09-projetos-serie-palestra/`](2026-12-09-projetos-serie-palestra
 
 - Blog em `namancio.com.br/blog/` e portfólio em `namancio.com.br` (ver [tech stack](tech-stack.md#endereço-e-domínio))
 - No blog: `SITE.repositorio` apontando para o repositório `blog`, endereço público `https://namancio.com.br` e link para o portfólio no rodapé
-- **Decidido pela Nikolly antes do domínio:** quais dos seis repositórios com Pages ligado continuam aparecendo em `namancio.com.br/<repositório>/` (ver tech stack)
+- No ar só o portfólio, o blog e o Atlas de Dados (`namancio.com.br/atlas-dados/`). **Feito pela Nikolly antes do domínio:** desligar o Pages dos outros cinco repositórios (ver tech stack)
 - **Feito pela Nikolly:** criar os repositórios `AmancioNi.github.io` (portfólio) e `blog`, verificar o domínio no GitHub, configurar o DNS no Registro.br, escolher o domínio no Pages do portfólio e ligar o HTTPS
 - Abrir os links dos trechos de spec no GitHub (pendente da Fase 2)
 - QR code para o último slide da palestra, apontando para `namancio.com.br/blog/`
