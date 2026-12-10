@@ -47,11 +47,13 @@ Spec: [`2026-12-09-projetos-serie-palestra/`](2026-12-09-projetos-serie-palestra
 
 - "Como construí o Atlas de Dados com SDD", escrito pela Nikolly (a IA pode rascunhar a partir do repositório; ela revisa e decide o que publicar)
 
-### Revisão de segurança · antes da Fase 5
+### Revisão de segurança · antes da Fase 5 · em especificação
+
+Spec: [`2026-12-09-revisao-de-seguranca/`](2026-12-09-revisao-de-seguranca/)
 
 Pedida pela Nikolly em 09/12/2026. Ganha spec própria, e a Fase 5 só começa com ela aprovada. Vale para os três sites que vão ao ar: o blog, o portfólio e o Atlas de Dados.
 
-- **Ferramentas:** a skill de segurança para web do repositório de referência (a Nikolly indica qual) e o `/security-review` do Claude Code, sobre cada um dos três repositórios
+- **Ferramentas:** skills de `secureIO-GmbH/security-skills` e `trailofbits/skills`, indicadas pela Nikolly, e o `/security-review` do Claude Code, sobre cada um dos três repositórios
 - **Página fora do ar:** o GitHub Pages serve arquivos estáticos pela infraestrutura do próprio GitHub. Não há servidor nosso para sobrecarregar, e não temos como pôr limite de acessos ou firewall na frente. Por isso a revisão olha o que está ao nosso alcance:
   - **Contas:** autenticação em dois fatores no GitHub e no Registro.br. Quem entra na conta derruba ou troca o site
   - **Domínio:** domínio verificado no GitHub (evita que outra pessoa o tome) e bloqueio de transferência no Registro.br, se houver
