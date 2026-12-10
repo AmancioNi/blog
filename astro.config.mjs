@@ -9,6 +9,9 @@ export default defineConfig({
   site: process.env.SITE ?? 'https://amancioni.github.io',
   base: process.env.BASE ?? '/',
   server: { port: 4321 },
+  // Scripts sempre em arquivo próprio, nunca dentro do HTML: assim a CSP (src/lib/csp.ts)
+  // não precisa liberar script inline.
+  vite: { build: { assetsInlineLimit: 0 } },
   markdown: {
     shikiConfig: {
       theme: temaNamancio,
