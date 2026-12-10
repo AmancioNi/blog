@@ -63,7 +63,9 @@ Pedida pela Nikolly em 09/12/2026. Ganha spec própria, e a Fase 5 só começa c
 
 **Pronto quando:** os três repositórios passaram pela revisão, e cada achado foi corrigido ou registrado com o motivo.
 
-### Fase 5 — Publicação
+### Fase 5 — Publicação · em especificação
+
+Spec: [`2026-12-10-publicacao/`](2026-12-10-publicacao/)
 
 - Blog em `namancio.com.br/blog/` e portfólio em `namancio.com.br` (ver [tech stack](tech-stack.md#endereço-e-domínio))
 - No blog: `SITE.repositorio` apontando para o repositório `blog`, endereço público `https://namancio.com.br` e link para o portfólio no rodapé
