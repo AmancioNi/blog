@@ -28,7 +28,7 @@
 
 ## 5. Contas (feito pela Nikolly, com a lista)
 
-5.1. Dois fatores no GitHub e no Registro.br.
+5.1. Dois fatores no GitHub e na Hostinger.
 5.2. Domínio verificado no GitHub antes de configurar o DNS.
 5.3. Pages desligado nos cinco repositórios que não vão ao ar.
 5.4. Em cada repositório público: alertas do Dependabot, varredura de segredos com proteção de push e proteção da branch `main`.

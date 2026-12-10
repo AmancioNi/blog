@@ -32,7 +32,7 @@ Decidido em 09/12/2026. A Nikolly comprou `namancio.com.br` e quer o portfólio 
 - O endereço público (`SITE` no build) passa a ser `https://namancio.com.br`, para os links canônicos e de compartilhamento.
 - O rodapé ganha um link para o portfólio, e o portfólio, um link para o blog.
 
-**DNS no Registro.br, feito pela Nikolly** (registros da documentação [Managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), lida em 09/12/2026; conferir de novo no dia, porque podem mudar):
+**DNS na Hostinger, feito pela Nikolly** (o domínio é gerenciado na Hostinger, informado em 10/12/2026; registros da documentação [Managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), lida em 09/12/2026; conferir de novo no dia, porque podem mudar):
 
 | Tipo    | Nome  | Valor                                                                                      |
 | ------- | ----- | ------------------------------------------------------------------------------------------ |

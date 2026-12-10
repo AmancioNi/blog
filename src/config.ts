@@ -4,8 +4,9 @@ export const SITE = {
   marca: 'namancio',
   descricao:
     'Blog da Nikolly Amancio: como construir software com agentes de IA usando Spec-Driven Development, com specs de verdade.',
-  // Nome provisório do repositório: confirmar quando ele for criado no GitHub (Fase 5).
-  repositorio: 'https://github.com/AmancioNi/blog-nikolly',
+  repositorio: 'https://github.com/AmancioNi/blog',
+  /** Portfólio, na raiz do mesmo domínio (specs/tech-stack.md, "Endereço e domínio"). */
+  portfolio: 'https://namancio.com.br/',
   redes: [
     { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/nikolly-lourenco-amancio/' },
     { nome: 'GitHub', href: 'https://github.com/AmancioNi' },

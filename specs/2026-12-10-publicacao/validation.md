@@ -13,7 +13,7 @@ A Fase 5 está pronta quando todos os itens abaixo passarem, ou estiverem regist
 
 ## Contas (Nikolly)
 
-- [ ] Dois fatores no GitHub e no Registro.br.
+- [ ] Dois fatores no GitHub e na Hostinger.
 - [ ] Pages desligado nos cinco repositórios.
 - [ ] Domínio verificado no GitHub.
 - [ ] Repositórios `blog` e `AmancioNi.github.io` criados e enviados.

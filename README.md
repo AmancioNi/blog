@@ -33,7 +33,7 @@ npx playwright install chromium
 | `npm run test:e2e` | Testes de ponta a ponta (Playwright). Gera o build e sobe o servidor sozinho |
 | `npm run format`   | Formata o código com Prettier                                                |
 
-Para gerar o site num subcaminho (por exemplo, `amancioni.github.io/blog/`), defina `BASE`: `BASE=/blog/ npm run build`.
+No ar, o blog fica em `https://namancio.com.br/blog/`. Para gerar o build como ele vai ao ar, defina `BASE`: `BASE=/blog/ npm run build`. O endereço público (`SITE`, padrão `https://namancio.com.br`) também pode ser trocado por variável.
 
 ## Escrever um post
 
@@ -83,4 +83,4 @@ tests/
 
 ## Publicação
 
-O workflow `.github/workflows/pages.yml` testa, gera e publica o site no GitHub Pages a cada push em `main`. Para ativar: crie o repositório no GitHub, envie o código e, em **Settings → Pages**, escolha **GitHub Actions** como origem.
+O workflow `.github/workflows/pages.yml` testa, gera e publica o site no GitHub Pages a cada push em `main`, no repositório [`AmancioNi/blog`](https://github.com/AmancioNi/blog). Em **Settings → Pages**, a origem é **GitHub Actions**. O domínio `namancio.com.br` é configurado no repositório do portfólio (`AmancioNi.github.io`) e vale também para `/blog/`. Os passos estão em [`specs/2026-12-10-publicacao/`](specs/2026-12-10-publicacao/).

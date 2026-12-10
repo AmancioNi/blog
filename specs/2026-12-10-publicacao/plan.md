@@ -20,9 +20,9 @@ Cada passo diz quem faz. Os da Nikolly dependem de login; os da IA não publicam
 
 ## 3. Contas (Nikolly), nesta ordem
 
-3.1. Dois fatores no GitHub e no Registro.br.
+3.1. Dois fatores no GitHub e na Hostinger.
 3.2. Desligar o Pages de `pocs-oracle`, `pokedex.github.io`, `Curriculo-Online`, `amour-beauty-store` e `Lanpage-Instagram-` (cada repositório → Settings → Pages → Unpublish site / Source: None).
-3.3. Verificar `namancio.com.br` na conta: foto de perfil → Settings → Pages → Add a domain. O GitHub mostra um registro `TXT`; criar esse registro no Registro.br e clicar em Verify.
+3.3. Verificar `namancio.com.br` na conta: foto de perfil → Settings → Pages → Add a domain. O GitHub mostra um registro `TXT`; criar esse registro na Hostinger e clicar em Verify.
 3.4. Criar os repositórios públicos vazios `blog` e `AmancioNi.github.io` (sem README, sem licença, sem `.gitignore`).
 
 ## 4. Blog no ar em endereço de ensaio (Nikolly e IA)
@@ -36,7 +36,7 @@ Cada passo diz quem faz. Os da Nikolly dependem de login; os da IA não publicam
 5.1. `git push -u origin main` na pasta do portfólio.
 5.2. No repositório `AmancioNi.github.io`: Settings → Pages → Source: **Deploy from a branch**, `main`, `/ (root)`.
 5.3. No mesmo lugar, Custom domain: `namancio.com.br` → Save.
-5.4. No Registro.br, os registros `A`, `AAAA` e `CNAME` da [tech stack](../tech-stack.md#endereço-e-domínio), conferidos de novo na documentação do GitHub no dia.
+5.4. Na zona de DNS do domínio na Hostinger, os registros `A`, `AAAA` e `CNAME` da [tech stack](../tech-stack.md#endereço-e-domínio), conferidos de novo na documentação do GitHub no dia. Antes, apagar os registros `A`, `AAAA` ou `CNAME` que já existam para `@` e `www` (por exemplo, os de uma página padrão); se ficarem, parte dos acessos cai na página antiga. Conferir também que o domínio usa os nameservers da Hostinger; se usar outros, os registros vão onde esses nameservers estão.
 5.5. Quando a opção aparecer (até 24 horas), marcar **Enforce HTTPS**.
 
 ## 6. Conferência no domínio (IA)

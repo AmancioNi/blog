@@ -4,9 +4,10 @@ import { SITE } from './src/config.ts';
 import { temaNamancio } from './src/lib/tema-shiki.ts';
 import { trechoSpec } from './src/lib/trecho-spec.ts';
 
-// BASE permite publicar tanto em amancioni.github.io quanto em amancioni.github.io/<repositório>/.
+// O blog fica em https://namancio.com.br/blog/ (BASE=/blog/, definido pelo pages.yml).
+// SITE e BASE podem ser trocados por variável de ambiente, para ensaiar em outro endereço.
 export default defineConfig({
-  site: process.env.SITE ?? 'https://amancioni.github.io',
+  site: process.env.SITE ?? 'https://namancio.com.br',
   base: process.env.BASE ?? '/',
   server: { port: 4321 },
   // Scripts sempre em arquivo próprio, nunca dentro do HTML: assim a CSP (src/lib/csp.ts)

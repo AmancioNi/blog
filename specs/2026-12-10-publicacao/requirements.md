@@ -33,7 +33,7 @@ Já está no ar em `amancioni.github.io/atlas-dados/`. Quando o domínio for con
 
 ### O que só a Nikolly pode fazer
 
-Tudo que depende de login no GitHub ou no Registro.br. A ordem está no [plano](plan.md) e cada passo tem uma caixa na [validação](validation.md).
+Tudo que depende de login no GitHub ou na Hostinger. A ordem está no [plano](plan.md) e cada passo tem uma caixa na [validação](validation.md).
 
 ## Não inclui
 
@@ -52,11 +52,15 @@ Tudo que depende de login no GitHub ou no Registro.br. A ordem está no [plano](
 | Ensaio antes do DNS          | O blog sobe primeiro em `amancioni.github.io/blog/` e é conferido lá                        | Se algo falhar, falha num endereço que ninguém está usando; o DNS só entra com o site já certo                                                               |
 | Endereço canônico fixo       | `https://namancio.com.br` desde o primeiro `push`                                           | Evita publicar links canônicos para um endereço provisório. Enquanto o DNS não muda, os links internos continuam funcionando, porque são relativos ao `BASE` |
 
+## Decidido pela Nikolly (10/12/2026)
+
+- **Domínio na Hostinger.** O DNS é configurado no painel da Hostinger, não no Registro.br. Os registros não mudam.
+- **Slides vão ao ar antes da palestra.** O PDF já está na página `/palestras/` e serve também de reserva no dia.
+- **QR code aponta para `https://namancio.com.br/`**, a página do portfólio.
+- **Repositório do portfólio a partir de uma cópia da pasta `site/`**, em `C:\Users\nikol\projetos\portfolio-namancio`. Só entra o que está em `site/`: nada das skills, dos brutos de imagem e dos demais arquivos do projeto namancio. A pasta original fica intacta.
+
 ## Em aberto
 
-- **Slides antes ou depois de 12/12.** Se for depois, o PDF sai do `public/` e o botão da página da palestra vira "Slides disponíveis depois da palestra"; volta num commit no dia 12. Se for antes, nada muda.
-- **Destino do QR code.** `namancio.com.br/blog/` (o roadmap) ou `namancio.com.br/blog/palestras/`, que abre direto nos slides e nas fontes.
-- **Repositório do portfólio.** A pasta `site/` não está no Git. A IA cria o repositório numa cópia (a pasta original fica intacta) ou dentro da própria `site/` (acrescenta só a pasta `.git`).
-- **Link do portfólio para o blog.** Previsto na tech stack, mas muda o portfólio; só entra se a Nikolly pedir e disser onde.
+- **Link do portfólio para o blog.** Como o QR code leva ao portfólio, é por esse link que quem estava na palestra chega aos slides e ao blog. Previsto na tech stack, mas muda o portfólio; só entra se a Nikolly pedir e disser onde.
 - **Licença do blog.** O check de prontidão apontou a falta. Sem licença, o código fica público mas sem permissão de reuso; a escolha é da Nikolly.
 - **Fontes sem URL** (Böckeler, Mukta, Lopopolo, Delimarsky, Podjarny): continuam sem link até a Nikolly passar os endereços.

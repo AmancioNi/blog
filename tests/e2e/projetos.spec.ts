@@ -14,7 +14,7 @@ test('a página do Atlas tem os links do site e do repositório', async ({ page 
   await page.goto(ATLAS);
   await expect(page.getByRole('link', { name: 'Abrir o Atlas de Dados' })).toHaveAttribute(
     'href',
-    'https://amancioni.github.io/atlas-dados/',
+    'https://namancio.com.br/atlas-dados/',
   );
   await expect(page.getByRole('link', { name: 'Repositório no GitHub' })).toHaveAttribute(
     'href',

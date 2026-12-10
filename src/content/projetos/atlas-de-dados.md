@@ -2,7 +2,7 @@
 titulo: Atlas de Dados
 descricao: Material de estudo sobre a camada de armazenamento de uma arquitetura de dados, com aulas narradas, exemplos interativos e testes. Construído com specs, fase por fase.
 repositorio: https://github.com/AmancioNi/atlas-dados
-site: https://amancioni.github.io/atlas-dados/
+site: https://namancio.com.br/atlas-dados/
 ordem: 1
 fases: 16
 ---

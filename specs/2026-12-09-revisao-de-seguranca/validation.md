@@ -20,7 +20,7 @@ A revisão pode ser mesclada em `main`, e a Fase 5 pode começar, quando todos o
 ## Contas (Nikolly)
 
 - [ ] Dois fatores no GitHub.
-- [ ] Dois fatores no Registro.br; bloqueio de transferência, se houver.
+- [ ] Dois fatores na Hostinger; bloqueio de transferência, se houver.
 - [ ] Domínio verificado no GitHub.
 - [ ] Pages desligado em `pocs-oracle`, `pokedex.github.io`, `Curriculo-Online`, `amour-beauty-store` e `Lanpage-Instagram-`.
 - [ ] Dependabot, varredura de segredos e proteção da `main` ligados nos repositórios públicos.

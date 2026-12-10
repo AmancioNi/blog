@@ -31,6 +31,27 @@ test('o foco do teclado é visível nos links do menu', async ({ page }) => {
   expect(contorno.largura).toBeGreaterThanOrEqual(2);
 });
 
+test('o rodapé leva ao portfólio e às specs do repositório blog', async ({ page }) => {
+  await page.goto('/');
+  const rodape = page.getByRole('contentinfo');
+  await expect(rodape.getByRole('link', { name: 'Portfólio' })).toHaveAttribute(
+    'href',
+    'https://namancio.com.br/',
+  );
+  await expect(rodape.getByRole('link', { name: 'Veja as specs no GitHub' })).toHaveAttribute(
+    'href',
+    'https://github.com/AmancioNi/blog/tree/main/specs',
+  );
+});
+
+test('o endereço canônico é o do domínio', async ({ page }) => {
+  await page.goto('/sobre/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /^https:\/\/namancio\.com\.br\/(blog\/)?sobre\/$/,
+  );
+});
+
 for (const rota of ROTAS) {
   test(`o menu tem os 6 links e marca ${rota.menu} em ${rota.caminho}`, async ({ page }) => {
     await page.goto(rota.caminho);
