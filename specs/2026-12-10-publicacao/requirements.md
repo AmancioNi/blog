@@ -59,8 +59,9 @@ Tudo que depende de login no GitHub ou na Hostinger. A ordem está no [plano](pl
 - **QR code aponta para `https://namancio.com.br/`**, a página do portfólio.
 - **Repositório do portfólio a partir de uma cópia da pasta `site/`**, em `C:\Users\nikol\projetos\portfolio-namancio`. Só entra o que está em `site/`: nada das skills, dos brutos de imagem e dos demais arquivos do projeto namancio. A pasta original fica intacta.
 
-## Em aberto
+- **Blog visível no portfólio** (aprovado depois de ver a prévia). Na cópia do portfólio: "Blog" no menu, "Ler o blog" na primeira tela, "Slides da DevConverge" e um item da DevConverge na seção de palestras, e "blog" no rodapé. O `app.js` passou a tratar só os links do menu que começam com `#` como seções (sem isso, `/blog/` travava o script) e virou `app.js?v=41`. A pasta original `site/` não recebeu essas mudanças: a cópia é a versão publicada.
 
-- **Link do portfólio para o blog.** Como o QR code leva ao portfólio, é por esse link que quem estava na palestra chega aos slides e ao blog. Previsto na tech stack, mas muda o portfólio; só entra se a Nikolly pedir e disser onde.
+## Em aberto Previsto na tech stack, mas muda o portfólio; só entra se a Nikolly pedir e disser onde.
+
 - **Licença do blog.** O check de prontidão apontou a falta. Sem licença, o código fica público mas sem permissão de reuso; a escolha é da Nikolly.
 - **Fontes sem URL** (Böckeler, Mukta, Lopopolo, Delimarsky, Podjarny): continuam sem link até a Nikolly passar os endereços.
