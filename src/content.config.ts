@@ -17,4 +17,24 @@ const posts = defineCollection({
     .strict(),
 });
 
-export const collections = { posts };
+const projetos = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/projetos' }),
+  schema: z
+    .object({
+      titulo: z.string().min(1),
+      descricao: z.string().min(1),
+      repositorio: z.string().regex(/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/),
+      /** Endereço do projeto no ar, quando houver. */
+      site: z
+        .string()
+        .regex(/^https:\/\//)
+        .optional(),
+      ordem: z.number().int(),
+      /** Quantas fases o roadmap do projeto tem. */
+      fases: z.number().int().positive(),
+      rascunho: z.boolean().default(false),
+    })
+    .strict(),
+});
+
+export const collections = { posts, projetos };

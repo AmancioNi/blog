@@ -33,7 +33,9 @@ Spec: [`2026-12-09-posts/`](2026-12-09-posts/)
 
 **Pronto quando:** um post de exemplo aparece na lista e na própria página, e um rascunho não entra no build.
 
-### Fase 3 — Projetos, série e palestra
+### Fase 3 — Projetos, série e palestra · concluída em 09/12/2026 (falta abrir à mão os links do SSRN e do LinkedIn, na Fase 5)
+
+Spec: [`2026-12-09-projetos-serie-palestra/`](2026-12-09-projetos-serie-palestra/)
 
 - Página do projeto **Atlas de Dados**: missão, roadmap e uma fase completa (requisitos → plano → validação), com links para o GitHub
 - Página da série com o E1 e os demais como "em breve"
@@ -45,10 +47,26 @@ Spec: [`2026-12-09-posts/`](2026-12-09-posts/)
 
 - "Como construí o Atlas de Dados com SDD", escrito pela Nikolly (a IA pode rascunhar a partir do repositório; ela revisa e decide o que publicar)
 
+### Revisão de segurança · antes da Fase 5
+
+Pedida pela Nikolly em 09/12/2026. Ganha spec própria, e a Fase 5 só começa com ela aprovada. Vale para os três sites que vão ao ar: o blog, o portfólio e o Atlas de Dados.
+
+- **Ferramentas:** a skill de segurança para web do repositório de referência (a Nikolly indica qual) e o `/security-review` do Claude Code, sobre cada um dos três repositórios
+- **Página fora do ar:** o GitHub Pages serve arquivos estáticos pela infraestrutura do próprio GitHub. Não há servidor nosso para sobrecarregar, e não temos como pôr limite de acessos ou firewall na frente. Por isso a revisão olha o que está ao nosso alcance:
+  - **Contas:** autenticação em dois fatores no GitHub e no Registro.br. Quem entra na conta derruba ou troca o site
+  - **Domínio:** domínio verificado no GitHub (evita que outra pessoa o tome) e bloqueio de transferência no Registro.br, se houver
+  - **Publicação:** o `pages.yml` com permissões mínimas e ações fixadas; proteção da branch `main`; nenhum segredo no repositório
+  - **Dependências:** `npm audit` e alertas do Dependabot
+  - **Página:** nada de terceiros carregado (já testado na Fase 3), links externos com `https://`, política de conteúdo (CSP) por `<meta>`, já que o Pages não deixa configurar cabeçalhos
+
+**Pronto quando:** os três repositórios passaram pela revisão, e cada achado foi corrigido ou registrado com o motivo.
+
 ### Fase 5 — Publicação
 
 - Blog em `namancio.com.br/blog/` e portfólio em `namancio.com.br` (ver [tech stack](tech-stack.md#endereço-e-domínio))
 - No blog: `SITE.repositorio` apontando para o repositório `blog`, endereço público `https://namancio.com.br` e link para o portfólio no rodapé
+- No ar só o portfólio, o blog e o Atlas de Dados (`namancio.com.br/atlas-dados/`). **Feito pela Nikolly antes do domínio:** desligar o Pages dos outros cinco repositórios (ver tech stack)
 - **Feito pela Nikolly:** criar os repositórios `AmancioNi.github.io` (portfólio) e `blog`, verificar o domínio no GitHub, configurar o DNS no Registro.br, escolher o domínio no Pages do portfólio e ligar o HTTPS
-- Abrir os links dos trechos de spec no GitHub (pendente da Fase 2)
+- Abrir os links dos trechos de spec no GitHub (pendente da Fase 2) e os do SSRN e do LinkedIn (pendentes da Fase 3)
+- Decidir se os slides da palestra vão ao ar antes ou depois de 12/12
 - QR code para o último slide da palestra, apontando para `namancio.com.br/blog/`

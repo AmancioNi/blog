@@ -4,3 +4,5 @@ node_modules/
 package-lock.json
 test-results/
 playwright-report/
+# Trechos copiados de outros repositórios precisam ficar idênticos ao original
+src/content/projetos/
