@@ -1,6 +1,6 @@
 # Publica o blog no GitHub Pages a cada push em main.
-# Repositório "amancioni.github.io": o site fica na raiz (BASE=/).
-# Qualquer outro nome: o site fica em https://<usuário>.github.io/<repositório>/.
+# No repositório "blog", o site fica em /blog/: https://namancio.com.br/blog/ depois do domínio,
+# https://amancioni.github.io/blog/ antes. Num repositório "<usuário>.github.io", ficaria na raiz.
 #
 # Segurança (specs/2026-12-09-revisao-de-seguranca):
 # - Cada ação é fixada pelo SHA do commit, com a versão em comentário. Uma tag pode ser

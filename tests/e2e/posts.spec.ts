@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { POST_EXEMPLO } from './rotas';
 
-const REPO = 'https://github.com/AmancioNi/blog-nikolly';
+const REPO = 'https://github.com/AmancioNi/blog';
 const RASCUNHO = 'Como construí o Atlas de Dados com SDD';
 
 test('a lista mostra o post de exemplo e não mostra o rascunho', async ({ page }) => {

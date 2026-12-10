@@ -8,7 +8,7 @@ import {
   trechoSpec,
 } from '../../src/lib/trecho-spec';
 
-const REPO = 'https://github.com/AmancioNi/blog-nikolly';
+const REPO = 'https://github.com/AmancioNi/blog';
 
 const destacar = (meta?: string, codigo = '### Fase 2 — Posts') =>
   codeToHtml(codigo, {
