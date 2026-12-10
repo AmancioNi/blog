@@ -3,3 +3,6 @@ dist/
 .astro/
 test-results/
 playwright-report/
+
+# Relatorios de seguranca ficam fora do Git ate os achados serem resolvidos
+security-audit/
