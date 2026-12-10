@@ -47,7 +47,7 @@ Spec: [`2026-12-09-projetos-serie-palestra/`](2026-12-09-projetos-serie-palestra
 
 - "Como construí o Atlas de Dados com SDD", escrito pela Nikolly (a IA pode rascunhar a partir do repositório; ela revisa e decide o que publicar)
 
-### Revisão de segurança · antes da Fase 5 · em especificação
+### Revisão de segurança · antes da Fase 5 · feita em 10/12/2026, aguardando aprovação (faltam os itens de conta da Nikolly)
 
 Spec: [`2026-12-09-revisao-de-seguranca/`](2026-12-09-revisao-de-seguranca/)
 
