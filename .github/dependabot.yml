@@ -1,0 +1,15 @@
+# Atualizações automáticas (specs/2026-12-09-revisao-de-seguranca).
+# O Dependabot abre pull requests; nada é mesclado sem revisão e sem os testes passarem.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencias:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
