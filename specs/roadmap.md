@@ -33,7 +33,7 @@ Spec: [`2026-12-09-posts/`](2026-12-09-posts/)
 
 **Pronto quando:** um post de exemplo aparece na lista e na própria página, e um rascunho não entra no build.
 
-### Fase 3 — Projetos, série e palestra · implementada em 09/12/2026, aguardando a revisão da Nikolly
+### Fase 3 — Projetos, série e palestra · concluída em 09/12/2026 (falta abrir à mão os links do SSRN e do LinkedIn, na Fase 5)
 
 Spec: [`2026-12-09-projetos-serie-palestra/`](2026-12-09-projetos-serie-palestra/)
 
@@ -67,5 +67,6 @@ Pedida pela Nikolly em 09/12/2026. Ganha spec própria, e a Fase 5 só começa c
 - No blog: `SITE.repositorio` apontando para o repositório `blog`, endereço público `https://namancio.com.br` e link para o portfólio no rodapé
 - No ar só o portfólio, o blog e o Atlas de Dados (`namancio.com.br/atlas-dados/`). **Feito pela Nikolly antes do domínio:** desligar o Pages dos outros cinco repositórios (ver tech stack)
 - **Feito pela Nikolly:** criar os repositórios `AmancioNi.github.io` (portfólio) e `blog`, verificar o domínio no GitHub, configurar o DNS no Registro.br, escolher o domínio no Pages do portfólio e ligar o HTTPS
-- Abrir os links dos trechos de spec no GitHub (pendente da Fase 2)
+- Abrir os links dos trechos de spec no GitHub (pendente da Fase 2) e os do SSRN e do LinkedIn (pendentes da Fase 3)
+- Decidir se os slides da palestra vão ao ar antes ou depois de 12/12
 - QR code para o último slide da palestra, apontando para `namancio.com.br/blog/`
