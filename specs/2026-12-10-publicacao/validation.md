@@ -16,16 +16,16 @@ A Fase 5 está pronta quando todos os itens abaixo passarem, ou estiverem regist
 - [ ] Dois fatores no GitHub e na Hostinger.
 - [ ] Pages desligado nos cinco repositórios.
 - [x] Domínio verificado no GitHub. _(10/12/2026: o `TXT` `_github-pages-challenge-amancioni` responde no servidor da Hostinger, no 8.8.8.8 e no 1.1.1.1. O registro fica permanente.)_
-- [ ] Repositórios `blog` e `AmancioNi.github.io` criados e enviados.
-- [ ] DNS configurado e **Enforce HTTPS** ligado.
+- [x] Repositórios `blog` e `AmancioNi.github.io` criados e enviados.
+- [ ] DNS configurado e **Enforce HTTPS** ligado. _(DNS feito; "Impor HTTPS" aguarda o GitHub liberar a caixa.)_
 - [ ] Dependabot alerts, Secret scanning e regra para `main` nos repositórios públicos.
 
 ## No ar
 
-- [ ] O workflow do blog passou (testes e deploy).
-- [ ] `https://namancio.com.br/`, `/blog/` e `/atlas-dados/` respondem 200 por HTTPS.
-- [ ] `http://` e `www.` redirecionam para `https://namancio.com.br`.
-- [ ] Os cinco repositórios desligados respondem 404 no domínio.
+- [x] O workflow do blog passou (testes e deploy).
+- [x] `https://namancio.com.br/`, `/blog/` e `/atlas-dados/` respondem 200 por HTTPS.
+- [x] `http://` e `www.` redirecionam para `https://namancio.com.br`. _(Também `amancioni.github.io/blog/...` redireciona para o domínio.)_
+- [ ] Os cinco repositórios desligados respondem 404 no domínio. _(Quatro respondem 404; `pocs-oracle` ainda responde 200.)_
 - [ ] Todas as rotas do blog abrem no domínio, com CSP e sem erro no console; um endereço inexistente em `/blog/` mostra a 404 do blog.
 - [ ] `npm run conferir-links`: todos respondem, exceto SSRN e LinkedIn, abertos pela Nikolly.
 - [ ] `npm run conferir-trechos`: todos os trechos (blog e Atlas) idênticos ao GitHub.
@@ -41,6 +41,13 @@ A Fase 5 está pronta quando todos os itens abaixo passarem, ou estiverem regist
 - Um endereço inexistente em `/blog/` mostra a 404 do próprio blog, com estilo.
 - Nenhum erro no console, e a página do Atlas não carrega nada de outro domínio.
 - `conferir-trechos`: 7/7 iguais ao GitHub. `conferir-links`: 33 de 35 responderam; os links do repositório `blog`, que falhavam na Fase 3, agora respondem. Faltam SSRN (403) e LinkedIn (999), para a Nikolly abrir. Os links para `namancio.com.br/` e `/atlas-dados/` ainda respondem pela página padrão da Hostinger até o DNS mudar.
+
+**10/12/2026 — domínio no ar**
+
+- DNS na Hostinger: o `A` 2.57.91.91 foi apagado; os quatro `A` e os quatro `AAAA` do GitHub e o `CNAME` `www` → `amancioni.github.io` respondem iguais no servidor da Hostinger, no 8.8.8.8 e no 1.1.1.1. O `TXT` de verificação continua.
+- O portfólio não publicou da primeira vez: o domínio estava salvo, mas a fonte do Pages não estava em "Implantar a partir de um branch". Depois de salvar `main` / `/ (root)`, a execução "pages build and deployment" passou, e o GitHub criou o arquivo `CNAME` no repositório.
+- No navegador: o portfólio abre com a tela de carregamento, o `three.js` e o menu com "Blog", sem erro no console; o Atlas abre em `/atlas-dados/`; `http://www.namancio.com.br` leva a `https://namancio.com.br/`.
+- O certificado TLS foi emitido; o HTTPS já funciona. A opção "Impor HTTPS" ainda não estava liberada.
 
 ## Definição de pronto
 
