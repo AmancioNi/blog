@@ -6,3 +6,5 @@ test-results/
 playwright-report/
 # Trechos copiados de outros repositórios precisam ficar idênticos ao original
 src/content/projetos/
+# A demo da palestra fica idêntica aos arquivos do palco
+exemplos/
