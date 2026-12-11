@@ -25,7 +25,7 @@ export const PALESTRA = {
   data: '2026-12-12',
   horario: '10h',
   pdf: 'palestras/do-prompt-a-especificacao.pdf',
-  paginasPdf: 34,
+  paginasPdf: 35,
   resumo:
     'Do modelo ao agente, do contexto ao harness, do prompt à especificação: como sair do pedido solto e chegar a um trabalho com agentes que dá para revisar, testar e repetir. Termina com uma demonstração de Spec-Driven Development.',
 } as const;
