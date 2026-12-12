@@ -1,7 +1,8 @@
 /**
  * Palestras e as fontes citadas.
  * Fontes copiadas de videoaula-sdd/SOURCES.md (seções 2, 3 e 7) e de
- * palestra_devconverge/_trabalho/fontes_complementares.md. Fonte sem URL no inventário
+ * palestra_devconverge/_trabalho/fontes_complementares.md; na Fase 6, também do dossiê de
+ * pesquisa da palestra (Dossie_de_pesquisa_e_fontes.md) e do slide 3. Fonte sem URL no inventário
  * fica sem `url`: o endereço só entra quando a Nikolly confirmar.
  */
 export interface Fonte {
@@ -31,6 +32,47 @@ export const PALESTRA = {
 } as const;
 
 export const FONTES: GrupoDeFontes[] = [
+  {
+    titulo: 'Como o modelo funciona',
+    fontes: [
+      {
+        autoria: 'AI Hero',
+        titulo: 'What Is An LLM?',
+        onde: 'aihero.dev',
+        data: 'atualizado em 17 mar. 2025',
+        url: 'https://www.aihero.dev/what-is-an-llm',
+      },
+      {
+        autoria: 'Brendan Bycroft',
+        titulo: 'LLM Visualization',
+        onde: 'bbycroft.net',
+        data: 'acesso em 11 dez. 2026',
+        url: 'https://bbycroft.net/llm',
+      },
+      {
+        autoria: 'Bertsch et al.',
+        titulo: 'OOLONG: Evaluating Long Context Reasoning and Aggregation Capabilities',
+        onde: 'arXiv:2511.02817, v2',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://arxiv.org/html/2511.02817v2',
+      },
+      {
+        autoria: 'Hong, Troynikov e Huber',
+        titulo: 'Context Rot',
+        onde: 'Chroma',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://www.trychroma.com/research/context-rot',
+        nota: 'Texto de fornecedor',
+      },
+      {
+        autoria: 'Stanford CS329Z',
+        titulo: 'Lecture 02',
+        onde: 'Stanford University, slides em PDF',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://web.stanford.edu/class/cs329z/slides/lecture02.pdf',
+      },
+    ],
+  },
   {
     titulo: 'Palestras que deram origem à série',
     fontes: [
@@ -71,6 +113,7 @@ export const FONTES: GrupoDeFontes[] = [
         titulo: 'Spec-driven development with AI: Get started with a new open source toolkit',
         onde: 'GitHub Blog',
         data: '2 set. 2025',
+        url: 'https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/',
       },
       {
         autoria: 'GitHub',
@@ -116,6 +159,21 @@ export const FONTES: GrupoDeFontes[] = [
         data: '9 maio 2026',
         url: 'https://luanmds.com/posts/engenharia-blog-sdd-harness/',
         nota: 'Relato individual',
+      },
+      {
+        autoria: 'Andre Dourado',
+        titulo: 'Por que eu não uso SDD',
+        onde: 'LinkedIn',
+        data: 'data não registrada',
+        url: 'https://www.linkedin.com/posts/andredourado_inteligenciaartificial-sdd-vibecoding-activity-7534190472563552257-Bxvn',
+        nota: 'Opinião',
+      },
+      {
+        autoria: 'Gloaguen et al.',
+        titulo: 'Evaluating AGENTS.md',
+        onde: 'arXiv:2602.11988, v3',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://arxiv.org/abs/2602.11988v3',
       },
     ],
   },
@@ -167,6 +225,96 @@ export const FONTES: GrupoDeFontes[] = [
         onde: 'Documentação oficial',
         data: 'acesso em 24 nov. 2026',
         url: 'https://learn.chatgpt.com/docs/codex/cli',
+      },
+      {
+        autoria: 'Barry Zhang e Mahesh Murag',
+        titulo: "Don't Build Agents, Build Skills Instead",
+        onde: 'AI Engineer, palestra e transcrição',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://ai.engineer/talks/CEvIs9y1uog-agent-skills',
+      },
+      {
+        autoria: 'Agent Skills',
+        titulo: 'Specification',
+        onde: 'agentskills.io',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://agentskills.io/specification',
+      },
+      {
+        autoria: 'OpenAI',
+        titulo: 'Skills',
+        onde: 'Documentação oficial',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://developers.openai.com/plugins/concepts/skills?site_locale=en',
+      },
+      {
+        autoria: 'Model Context Protocol',
+        titulo: 'Introduction',
+        onde: 'Documentação oficial',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://modelcontextprotocol.io/docs/getting-started/intro',
+      },
+    ],
+  },
+  {
+    titulo: 'Três experimentos de 2026',
+    fontes: [
+      {
+        autoria: 'StrongDM',
+        titulo: 'Software Factories and the Agentic Moment',
+        onde: 'factory.strongdm.ai',
+        data: '6 fev. 2026',
+        url: 'https://factory.strongdm.ai/',
+        nota: 'Relato do próprio time',
+      },
+      {
+        autoria: 'Prithvi Rajasekaran',
+        titulo: 'Harness design for long-running application development',
+        onde: 'Anthropic',
+        data: '24 mar. 2026',
+        url: 'https://www.anthropic.com/research/harness-design-long-running-apps',
+        nota: 'Texto de fornecedor',
+      },
+      {
+        autoria: 'Glaucia Lemos',
+        titulo: 'Beyond SDD / 2027: SDD, sozinho, já não é suficiente!',
+        onde: 'Material enviado à Nikolly',
+        data: '2026',
+        nota: 'Não publicado',
+      },
+    ],
+  },
+  {
+    titulo: 'Para praticar',
+    fontes: [
+      {
+        autoria: 'Annie Wang',
+        titulo: 'AI Harness Crash Course',
+        onde: 'YouTube',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://www.youtube.com/watch?v=2C_CefSQEAQ',
+      },
+      {
+        autoria: 'AI Harness Crash Course',
+        titulo: 'Laboratório interativo',
+        onde: 'Aplicação web',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://ai-harness-680476413759.us-central1.run.app/',
+      },
+      {
+        autoria: 'Google',
+        titulo: 'Evaluating Agents with ADK',
+        onde: 'Google Codelabs',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://codelabs.developers.google.com/adk-eval/instructions',
+        nota: 'Executar exige conta de faturamento do Google Cloud',
+      },
+      {
+        autoria: 'Rajesh',
+        titulo: 'context-engineering-code',
+        onde: 'Repositório no GitHub',
+        data: 'link conferido em 11 dez. 2026',
+        url: 'https://github.com/rajesh1008/context-engineering-code',
       },
     ],
   },

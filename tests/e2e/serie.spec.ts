@@ -20,8 +20,18 @@ test('a série lista os cinco episódios, com o E1 no YouTube e os outros em bre
     'https://youtu.be/_nduxI8ZDSc',
   );
   for (let i = 1; i < 5; i++) {
-    await expect(episodios.nth(i).getByRole('link')).toHaveCount(0);
+    await expect(episodios.nth(i).locator('.titulo-ep a')).toHaveCount(0);
     await expect(episodios.nth(i)).toContainText('Em breve');
+  }
+});
+
+test('cada episódio aponta um post para ler, e o post existe', async ({ page, request }) => {
+  await page.goto('/serie/');
+  const leituras = page.locator('[data-episodio] .leitura-ep a');
+  await expect(leituras).toHaveCount(5);
+  for (const href of await leituras.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
+    expect(href).toMatch(/^\/posts\/[a-z-]+\/$/);
+    expect((await request.get(href!)).status(), href!).toBe(200);
   }
 });
 

@@ -77,3 +77,5 @@ O padrão se repetiu: o erro apareceu na revisão humana, e a correção virou t
 ## O que vem agora
 
 A Fase 2 é a que você está lendo: a coleção de posts e este bloco de trecho de spec. Um teste confere que cada trecho citado aqui é idêntico às linhas do arquivo de verdade. Se uma spec mudar e o post ficar desatualizado, o build avisa.
+
+As fases seguintes, até o blog chegar ao domínio, estão em [Do repositório ao domínio](../do-repositorio-ao-dominio/).

@@ -32,7 +32,8 @@ test('a palestra lista as fontes, e todo link de fonte é https', async ({ page 
 test('"Por onde continuar" leva a páginas que existem', async ({ page, request }) => {
   await page.goto('/palestras/');
   const links = page.locator('.continuar a');
-  await expect(links).toHaveCount(3);
+  await expect(links).toHaveCount(9);
+  await expect(links.first()).toHaveText('A palestra em texto');
   for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
     expect((await request.get(href!)).status(), href!).toBe(200);
   }

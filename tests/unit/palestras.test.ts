@@ -59,6 +59,25 @@ describe('fontes', () => {
       'https://papers.ssrn.com/abstract=6097646',
       'https://mitchellh.com/writing/my-ai-adoption-journey',
       'https://dora.dev/research/2024/dora-report/',
+      // Fase 6: fontes do dossiê da palestra e do apêndice dos slides, mais as do slide 3.
+      'https://www.aihero.dev/what-is-an-llm',
+      'https://bbycroft.net/llm',
+      'https://arxiv.org/html/2511.02817v2',
+      'https://www.trychroma.com/research/context-rot',
+      'https://web.stanford.edu/class/cs329z/slides/lecture02.pdf',
+      'https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/',
+      'https://www.linkedin.com/posts/andredourado_inteligenciaartificial-sdd-vibecoding-activity-7534190472563552257-Bxvn',
+      'https://arxiv.org/abs/2602.11988v3',
+      'https://ai.engineer/talks/CEvIs9y1uog-agent-skills',
+      'https://agentskills.io/specification',
+      'https://developers.openai.com/plugins/concepts/skills?site_locale=en',
+      'https://modelcontextprotocol.io/docs/getting-started/intro',
+      'https://factory.strongdm.ai/',
+      'https://www.anthropic.com/research/harness-design-long-running-apps',
+      'https://www.youtube.com/watch?v=2C_CefSQEAQ',
+      'https://ai-harness-680476413759.us-central1.run.app/',
+      'https://codelabs.developers.google.com/adk-eval/instructions',
+      'https://github.com/rajesh1008/context-engineering-code',
     ];
     for (const f of todas) {
       if (f.url) expect(inventario, f.titulo).toContain(f.url);

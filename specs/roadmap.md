@@ -63,7 +63,7 @@ Pedida pela Nikolly em 09/12/2026. Ganha spec própria, e a Fase 5 só começa c
 
 **Pronto quando:** os três repositórios passaram pela revisão, e cada achado foi corrigido ou registrado com o motivo.
 
-### Fase 5 — Publicação · em especificação
+### Fase 5 — Publicação · no ar desde 10/12/2026 (faltam itens de conta da Nikolly, ver a validação)
 
 Spec: [`2026-12-10-publicacao/`](2026-12-10-publicacao/)
 
@@ -74,3 +74,15 @@ Spec: [`2026-12-10-publicacao/`](2026-12-10-publicacao/)
 - Abrir os links dos trechos de spec no GitHub (pendente da Fase 2) e os do SSRN e do LinkedIn (pendentes da Fase 3)
 - Decidir se os slides da palestra vão ao ar antes ou depois de 12/12
 - QR code para o último slide da palestra, apontando para `namancio.com.br/blog/`
+
+### Fase 6 — Aprofundamento · feita em 11/12/2026, aguardando a revisão da Nikolly
+
+Spec: [`2026-12-11-aprofundamento/`](2026-12-11-aprofundamento/)
+
+Pedida pela Nikolly em 11/12/2026: o conteúdo estava raso. A fase aprofunda o blog com as fontes da palestra.
+
+- Sete posts: a palestra em texto, o que o modelo vê, SDD sem cerimônia, harness engineering, até onde delegar, as Fases 2 a 5 deste blog e um glossário
+- A demo das reservas no repositório (`exemplos/reserva-de-salas/`), conferida por teste
+- Início com os três posts recentes; palestra, série e sobre apontando para os posts; fontes novas na página da palestra
+
+**Pronto quando:** os testes passam e a Nikolly aprovou os textos.

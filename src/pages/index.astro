@@ -5,7 +5,7 @@ import { postsDoSite } from '../lib/colecao';
 import { url } from '../lib/url';
 
 // O início mostra só post publicado, mesmo no `npm run dev`.
-const [maisRecente] = (await postsDoSite()).filter((p) => !p.data.rascunho);
+const recentes = (await postsDoSite()).filter((p) => !p.data.rascunho).slice(0, 3);
 ---
 
 <Base>
@@ -29,12 +29,19 @@ const [maisRecente] = (await postsDoSite()).filter((p) => !p.data.rascunho);
       </a>
     </div>
   </section>
-  {maisRecente && (
+  {recentes.length > 0 && (
     <section class="container recente" aria-labelledby="titulo-recente">
       <h2 id="titulo-recente" class="rotulo">
-        Post mais recente
+        Posts recentes
       </h2>
-      <CartaoPost post={maisRecente} nivel={3} />
+      <div class="lista-recentes">
+        {recentes.map((post) => (
+          <CartaoPost post={post} nivel={3} />
+        ))}
+      </div>
+      <a class="todos" href={url('posts/')}>
+        Ver todos os posts →
+      </a>
     </section>
   )}
 </Base>
@@ -55,6 +62,18 @@ const [maisRecente] = (await postsDoSite()).filter((p) => !p.data.rascunho);
 
   .recente > * {
     max-width: 820px;
+  }
+
+  .lista-recentes {
+    display: grid;
+    gap: 14px;
+  }
+
+  .todos {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--rosa-texto);
+    font-weight: 600;
   }
 
   .recente h2 {

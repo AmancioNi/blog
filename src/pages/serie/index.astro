@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SERIE } from '../../data/serie';
+import { url as link } from '../../lib/url';
 
 const publicados = SERIE.episodios.filter((e) => 'url' in e && e.url).length;
 ---
@@ -35,6 +36,9 @@ const publicados = SERIE.episodios.filter((e) => 'url' in e && e.url).length;
               </h2>
               <p class="capitulos">{ep.capitulos.join(' · ')}</p>
               <p class="situacao">{url ? 'Assistir no YouTube' : 'Em breve'}</p>
+              <p class="leitura-ep">
+                Para ler: <a href={link(`posts/${ep.leitura.slug}/`)}>{ep.leitura.titulo}</a>
+              </p>
             </div>
           </li>
         );
@@ -128,6 +132,19 @@ const publicados = SERIE.episodios.filter((e) => 'url' in e && e.url).length;
 
   .em-breve .situacao {
     color: var(--ameixa-suave);
+  }
+
+  /* Acima do link do cartão inteiro (::after), para continuar clicável. */
+  .leitura-ep {
+    position: relative;
+    z-index: 1;
+    margin: 10px 0 0;
+    color: var(--ameixa);
+  }
+
+  .leitura-ep a {
+    color: var(--rosa-texto);
+    font-weight: 600;
   }
 
   .sr {

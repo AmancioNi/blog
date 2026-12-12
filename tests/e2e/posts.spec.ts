@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { POST_EXEMPLO } from './rotas';
+import { POST_EXEMPLO, POSTS_FASE_6 } from './rotas';
 
 const REPO = 'https://github.com/AmancioNi/blog';
 const RASCUNHO = 'Como construí o Atlas de Dados com SDD';
@@ -56,14 +56,29 @@ test('os trechos de spec têm legenda com link para o arquivo no GitHub', async 
   }
 });
 
-test('o início mostra o post mais recente', async ({ page }) => {
+test('o início mostra os três posts mais recentes e o link para todos', async ({ page }) => {
   await page.goto('/');
-  const recente = page.getByRole('region', { name: 'Post mais recente' });
+  const recentes = page.getByRole('region', { name: 'Posts recentes' });
 
-  await expect(recente.getByRole('link', { name: POST_EXEMPLO.titulo })).toHaveAttribute(
+  const titulos = recentes.getByRole('heading', { level: 3 });
+  await expect(titulos).toHaveText(POSTS_FASE_6.slice(0, 3).map(([, titulo]) => titulo));
+  await expect(recentes.getByRole('link', { name: POSTS_FASE_6[0][1] })).toHaveAttribute(
     'href',
-    POST_EXEMPLO.caminho,
+    `/posts/${POSTS_FASE_6[0][0]}/`,
   );
+  await expect(recentes.getByRole('link', { name: 'Ver todos os posts' })).toHaveAttribute(
+    'href',
+    '/posts/',
+  );
+});
+
+test('a lista de posts tem os da Fase 6 na ordem, antes do post de 9/12', async ({ page }) => {
+  await page.goto('/posts/');
+  const titulos = await page.locator('.lista-posts .titulo-cartao').allTextContents();
+  expect(titulos.map((t) => t.trim()).slice(0, POSTS_FASE_6.length)).toEqual(
+    POSTS_FASE_6.map(([, titulo]) => titulo),
+  );
+  expect(titulos.map((t) => t.trim())).toContain(POST_EXEMPLO.titulo);
 });
 
 test('o rascunho não tem página publicada', async ({ page }) => {

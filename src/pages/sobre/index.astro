@@ -1,16 +1,90 @@
 ---
 import Base from '../../layouts/Base.astro';
-import EmBreve from '../../components/EmBreve.astro';
 import { SITE } from '../../config';
+import { url } from '../../lib/url';
+
+/** Trajetória copiada do portfólio (namancio.com.br), que é a fonte. */
+const trajetoria = [
+  {
+    quando: 'desde ago. 2024',
+    papel: 'Cloud Solution Engineer',
+    onde: 'Oracle',
+  },
+  {
+    quando: 'ago. 2023 – ago. 2024',
+    papel: 'Programa Geno',
+    onde: 'Oracle',
+  },
+  {
+    quando: 'mar. 2022 – jun. 2023',
+    papel: 'Analista de Suporte Sênior N3',
+    onde: 'NAVA',
+  },
+  {
+    quando: 'nov. 2020 – fev. 2022',
+    papel: 'Estagiária e, depois, assistente de suporte',
+    onde: 'IT Universe',
+  },
+];
+
+const formacao = [
+  'Graduada em Gestão da Tecnologia da Informação.',
+  'Aluna especial na USP em Grafos de Conhecimento e Ontologias (fev. a jun. de 2026).',
+  'Cursos de extensão na USP em Machine Learning e Redes Complexas (2025).',
+];
+
+const comunidade = [
+  'Palestra no TDC 2025 sobre embeddings e chunks.',
+  'Mentora no TDC São Paulo 2026 (Data Courtroom).',
+  'Palestra na DevConverge LATAM HER 2026: Do Prompt à Especificação.',
+  'Meetups desde 2024 e participação no Abciber 2025.',
+  'Mentoria em trilhas de certificação OCI.',
+  'Reconhecimento FY24 Oracle Social Impact Volunteer.',
+];
 ---
 
-<Base titulo="Sobre" descricao="Sobre a Nikolly Amancio.">
+<Base titulo="Sobre" descricao="Sobre a Nikolly Amancio: trajetória, formação e comunidade.">
   <section class="container pagina">
     <h1>Sobre</h1>
     <p class="leitura">
-      Sou a Nikolly Amancio, Cloud Solution Engineer, com foco em IA generativa, RAG e agentes. A
-      trajetória completa chega numa próxima fase. Enquanto isso, você me encontra aqui:
+      Sou a Nikolly Amancio, Cloud Solution Engineer na Oracle, com foco em IA generativa, RAG e
+      agentes. Comecei no suporte técnico, em 2020.
     </p>
+    <p class="leitura">
+      Este blog é onde eu mostro como construo software com agentes de IA usando especificações,
+      sempre com o artefato real: a spec, o teste, o registro do que deu errado. O próprio blog foi
+      feito assim, e as specs dele estão no{' '}
+      <a href={`${SITE.repositorio}/tree/main/specs`}>repositório</a>. Para começar, leia{' '}
+      <a href={url('posts/do-prompt-a-especificacao/')}>a palestra em texto</a>.
+    </p>
+
+    <h2>Trajetória</h2>
+    <ol class="trajetoria">
+      {trajetoria.map((t) => (
+        <li>
+          <span class="quando">{t.quando}</span>
+          <span>
+            <strong>{t.papel}</strong>, {t.onde}
+          </span>
+        </li>
+      ))}
+    </ol>
+
+    <h2>Formação</h2>
+    <ul class="leitura">
+      {formacao.map((f) => (
+        <li>{f}</li>
+      ))}
+    </ul>
+
+    <h2>Comunidade</h2>
+    <ul class="leitura">
+      {comunidade.map((c) => (
+        <li>{c}</li>
+      ))}
+    </ul>
+
+    <h2>Onde me encontrar</h2>
     <ul class="leitura">
       {SITE.redes.map((r) => (
         <li>
@@ -20,6 +94,40 @@ import { SITE } from '../../config';
         </li>
       ))}
     </ul>
-    <EmBreve fase="próxima fase" />
   </section>
 </Base>
+
+<style>
+  h2 {
+    margin-top: 40px;
+  }
+
+  .trajetoria {
+    display: grid;
+    gap: 12px;
+    max-width: 720px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .trajetoria li {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 16px;
+    color: var(--ameixa);
+  }
+
+  .quando {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--ameixa-suave);
+    padding-top: 3px;
+  }
+
+  @media (max-width: 520px) {
+    .trajetoria li {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>
